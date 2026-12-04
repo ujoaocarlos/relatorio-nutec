@@ -2,20 +2,29 @@
 
 Protótipo web para registrar revisões, manutenções e ajustes do setor.
 
-## Abrir
+## Acesso com Google
 
-O sistema está no arquivo `index.html`. Baixe ou clone o repositório e abra esse arquivo em um navegador. Ainda não está publicado como um site.
+O login usa Firebase Authentication com o provedor Google. Para ativá-lo:
+
+1. Crie um projeto Firebase e registre um app Web.
+2. No Firebase Console, ative **Authentication → Sign-in method → Google**.
+3. Em **Authentication → Settings → Authorized domains**, inclua o domínio HTTPS em que o site será publicado.
+4. Copie apiKey, authDomain, projectId e appId do app Web para firebase-config.js, substituindo os valores PREENCHER_....
+5. Publique o site em HTTPS. Abrir index.html como arquivo local não é suficiente para o fluxo OAuth.
+
+O objeto firebaseConfig contém identificadores do projeto, não uma chave de conta de serviço. Nunca coloque neste repositório credenciais privadas de conta de serviço.
 
 ## O que já está disponível
 
-- Painel inicial com indicadores e resumo da equipe
+- Painel com indicadores e resumo da equipe
 - Ordens de serviço com responsável, equipamento, datas, especificações e anexos
 - Cadastro de equipamentos e integrantes
 - Relatórios com exportação CSV e impressão
-- Alternância entre tema claro e escuro
+- Tema claro e escuro
+- Tela de login com Google preparada para configuração do Firebase
 
-## Estado atual e próxima etapa
+## Estado atual
 
-Este protótipo guarda os dados e anexos no armazenamento local do navegador. Eles não são compartilhados entre pessoas ou computadores. O acesso de administrador atual apenas bloqueia controles na interface; não é autenticação segura.
+O login Google ainda depende da criação e configuração do projeto Firebase. Depois do login, os registros continuam salvos apenas no navegador; eles ainda não são compartilhados entre a equipe. O PIN administrativo existente também não substitui autorização real.
 
-Antes de registrar informações reais do NUTEC, precisamos implementar login individual, perfis de acesso e armazenamento compartilhado em um servidor.
+Antes de usar dados reais do NUTEC, a próxima etapa deve restringir quais contas podem entrar, implementar perfis com regras verificadas no servidor e migrar os registros e anexos para armazenamento compartilhado.
