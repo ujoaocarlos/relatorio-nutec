@@ -62,6 +62,16 @@ body.dark .auth-card{background:#0a1b36;color:var(--ink);border-color:var(--line
 body.dark .auth-logo{box-shadow:0 12px 36px rgba(64,182,255,.18)}
 body.dark .auth-note{border-color:#172e54}
 @media(max-width:650px){.auth-card{padding:27px 21px}.auth-user-label{display:none}}
+.btn.danger{color:#b75049;border-color:#efc8c5;background:#fff5f4}
+.btn.danger:hover{background:#fce8e6;border-color:#e5a9a4}
+body.dark .btn.danger{background:#3a1d22;border-color:#69343d;color:#f5aba5}
+body.dark .btn.danger:hover{background:#4b242b}
+.row-actions{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
+.team-row{flex-wrap:wrap}
+.modal-actions.split{justify-content:space-between;align-items:center;flex-wrap:wrap}
+.attach-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.attach-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:6px;background:var(--light);color:var(--ink);font-size:11px}
+.attach-chip button{border:0;background:none;color:var(--muted);padding:0 2px;font-weight:700;font-size:13px;line-height:1}
 
 </style></head>
 <body><div class="app"><aside class="sidebar"><div class="brand"><img class="brand-logo" src="./assets/logo-nutec.jpg" alt="Logo NUTEC"><div><strong>NUTEC</strong><small>Gestão técnica</small></div></div><div class="nav-label">Workspace</div><button class="nav-btn active" data-page="inicio"><span class="nav-icon">◫</span><span>Visão geral</span></button><button class="nav-btn" data-page="servicos"><span class="nav-icon">◷</span><span>Ordens de serviço</span></button><button class="nav-btn" data-page="equipamentos"><span class="nav-icon">▣</span><span>Equipamentos</span></button><button class="nav-btn" data-page="relatorios"><span class="nav-icon">▤</span><span>Relatórios</span></button><div class="nav-label">Organização</div><button class="nav-btn" data-page="equipe"><span class="nav-icon">♧</span><span>Equipe</span></button><div class="side-bottom"><span class="online"></span>Dados salvos neste navegador<br>Protótipo local · NUTEC</div></aside><main class="main"><header class="topbar"><div class="crumb">NUTEC <span style="padding:0 8px;color:#b7c2cc">/</span><b id="crumb">Visão geral</b></div><div class="top-right"><span class="today" id="today"></span><span class="auth-user-label" id="auth-user-label" hidden></span><button class="btn" id="logout-button" type="button" hidden>Sair</button><button class="btn" id="theme-button" onclick="toggleTheme()">☾ Modo escuro</button><button class="btn" id="admin-button" onclick="openAdmin()">🔒 Acesso administrador</button></div></header><div class="content">
@@ -82,161 +92,761 @@ body.dark .auth-note{border-color:#172e54}
     <p class="auth-note">A entrada Google precisa ser configurada no projeto Firebase do NUTEC.</p>
   </section>
 </div>
-<div class="modal-bg" id="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h2 id="modal-title">Nova ordem de serviço</h2><button class="x" onclick="closeModal()">×</button></div><form class="form" id="service-form"><div class="form-grid"><div class="control"><label>Tipo de serviço *</label><select name="type" required><option value="">Selecione</option><option>Revisão</option><option>Manutenção preventiva</option><option>Manutenção corretiva</option><option>Ajuste</option></select></div><div class="control"><label>Status *</label><select name="status" required><option>Concluído</option><option>Em andamento</option><option>Agendado</option><option>Aguardando peça</option></select></div><div class="control"><label>Equipamento / ativo *</label><select id="equipment-select" onchange="toggleCustomEquipment()" required></select><input id="custom-equipment" class="field" placeholder="Digite o nome do equipamento" style="display:none;margin-top:6px"><input type="hidden" name="equipment" id="equipment-value"></div><div class="control"><label>Responsável *</label><select name="responsible" id="responsible-select" required></select></div><div class="control"><label>Data do serviço *</label><input type="date" name="date" required></div><div class="control"><label>Próxima revisão</label><input type="date" name="nextDate"></div><div class="control full"><label>Especificações e serviço realizado *</label><textarea name="details" required placeholder="Descreva o que foi revisado, mantido ou ajustado; medições, peças e observações…"></textarea></div><div class="control full"><label>Anexar arquivos</label><input type="file" name="files" multiple><span class="help">Fotos, laudos e documentos. Armazenados neste navegador neste protótipo.</span></div></div><div class="modal-actions"><button type="button" class="btn" onclick="closeModal()">Cancelar</button><button class="btn primary" type="submit">Salvar serviço</button></div></form></div></div>
-<div class="modal-bg" id="admin-modal-bg" onclick="if(event.target===this)closeAdmin()"><div class="modal" style="max-width:430px"><div class="modal-head"><h2 id="admin-title">Acesso de administrador</h2><button class="x" onclick="closeAdmin()">×</button></div><form class="form" id="admin-form"><p id="admin-message" style="font-size:12px;color:var(--muted);line-height:1.5;margin-top:0"></p><div class="control"><label id="admin-password-label">Senha</label><input type="password" id="admin-password" required autocomplete="current-password"></div><div class="control" id="admin-confirm-wrap" style="display:none;margin-top:12px"><label>Confirmar senha</label><input type="password" id="admin-confirm" autocomplete="new-password"></div><div class="modal-actions"><button type="button" class="btn" onclick="closeAdmin()">Cancelar</button><button class="btn primary" id="admin-submit" type="submit">Entrar</button></div></form></div></div><div class="toast" id="toast"></div>
+<div class="modal-bg" id="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h2 id="modal-title">Nova ordem de serviço</h2><button class="x" type="button" onclick="closeModal()">×</button></div><form class="form" id="service-form"><div class="form-grid"><div class="control"><label>Tipo de serviço *</label><select name="type" required><option value="">Selecione</option><option>Revisão</option><option>Manutenção preventiva</option><option>Manutenção corretiva</option><option>Ajuste</option></select></div><div class="control"><label>Status *</label><select name="status" required><option>Concluído</option><option>Em andamento</option><option>Agendado</option><option>Aguardando peça</option></select></div><div class="control"><label>Equipamento / ativo *</label><select id="equipment-select" onchange="toggleCustomEquipment()" required></select><input id="custom-equipment" class="field" placeholder="Digite o nome do equipamento" style="display:none;margin-top:6px"><input type="hidden" name="equipment" id="equipment-value"></div><div class="control"><label>Responsável *</label><select id="responsible-select" onchange="toggleCustomResponsible()" required></select><input id="custom-responsible" class="field" placeholder="Digite o nome do responsável" style="display:none;margin-top:6px"><input type="hidden" name="responsible" id="responsible-value"></div><div class="control"><label>Data do serviço *</label><input type="date" name="date" required></div><div class="control"><label>Próxima revisão</label><input type="date" name="nextDate"></div><div class="control full"><label>Especificações e serviço realizado *</label><textarea name="details" required placeholder="Descreva o que foi revisado, mantido ou ajustado; medições, peças e observações…"></textarea></div><div class="control full"><label>Anexar arquivos</label><input type="file" name="files" multiple><div id="existing-files-wrap" class="attach-list"></div><span class="help">Fotos, laudos e documentos (até 1,5 MB cada). Armazenados neste navegador neste protótipo.</span></div></div><div class="modal-actions"><button type="button" class="btn" onclick="closeModal()">Cancelar</button><button class="btn primary" type="submit">Salvar serviço</button></div></form></div></div>
+<div class="modal-bg" id="equipment-modal-bg" onclick="if(event.target===this)closeEquipmentModal()"><div class="modal" style="max-width:520px"><div class="modal-head"><h2 id="equipment-modal-title">Novo equipamento</h2><button class="x" type="button" onclick="closeEquipmentModal()">×</button></div><form class="form" id="equipment-form"><div class="form-grid"><div class="control full"><label>Nome do equipamento ou ativo *</label><input type="text" name="name" required placeholder="Ex.: Balança analítica BA-01"></div><div class="control"><label>Código patrimonial</label><input type="text" name="code" placeholder="Ex.: NUT-001"></div><div class="control"><label>Status</label><select name="status"><option value="Operacional">Operacional</option><option value="Atenção">Atenção</option><option value="Em manutenção">Em manutenção</option></select></div><div class="control"><label>Categoria</label><input type="text" name="category" placeholder="Ex.: Instrumentação"></div><div class="control"><label>Localização</label><input type="text" name="location" placeholder="Ex.: Laboratório 01"></div></div><div class="modal-actions"><button type="button" class="btn" onclick="closeEquipmentModal()">Cancelar</button><button class="btn primary" type="submit">Salvar equipamento</button></div></form></div></div>
+<div class="modal-bg" id="member-modal-bg" onclick="if(event.target===this)closeMemberModal()"><div class="modal" style="max-width:460px"><div class="modal-head"><h2 id="member-modal-title">Adicionar integrante</h2><button class="x" type="button" onclick="closeMemberModal()">×</button></div><form class="form" id="member-form"><div class="form-grid"><div class="control full"><label>Nome completo *</label><input type="text" name="name" required placeholder="Digite o nome do integrante"></div><div class="control full"><label>Função no setor</label><input type="text" name="role" placeholder="Ex.: Técnico de laboratório"></div></div><div class="modal-actions"><button type="button" class="btn" onclick="closeMemberModal()">Cancelar</button><button class="btn primary" type="submit">Salvar integrante</button></div></form></div></div>
+<div class="modal-bg" id="confirm-modal-bg" onclick="if(event.target===this)closeConfirm()"><div class="modal" style="max-width:420px"><div class="modal-head"><h2 id="confirm-title">Confirmar ação</h2><button class="x" type="button" onclick="closeConfirm()">×</button></div><div class="form"><p id="confirm-message" style="font-size:13px;color:var(--muted);line-height:1.5;margin-top:0"></p><div class="modal-actions"><button type="button" class="btn" onclick="closeConfirm()">Cancelar</button><button type="button" class="btn danger" id="confirm-ok">Excluir</button></div></div></div></div>
+<div class="modal-bg" id="admin-modal-bg" onclick="if(event.target===this)closeAdmin()"><div class="modal" style="max-width:440px"><div class="modal-head"><h2 id="admin-title">Acesso de administrador</h2><button class="x" type="button" onclick="closeAdmin()">×</button></div><form class="form" id="admin-form"><p id="admin-message" style="font-size:12px;color:var(--muted);line-height:1.5;margin-top:0"></p><div class="control"><label id="admin-password-label">Senha</label><input type="password" id="admin-password" required autocomplete="current-password"></div><div class="control" id="admin-confirm-wrap" style="display:none;margin-top:12px"><label>Confirmar senha</label><input type="password" id="admin-confirm" autocomplete="new-password"></div><div class="modal-actions split"><button type="button" class="btn danger" id="admin-reset-btn" style="display:none" onclick="resetAdminPin()">Remover senha</button><div class="row-actions" style="margin-left:auto"><button type="button" class="btn" onclick="closeAdmin()">Cancelar</button><button class="btn primary" id="admin-submit" type="submit">Entrar</button></div></div></form></div></div>
+<div class="toast" id="toast"></div>
 <script>
-const seedMembers=[{name:'Marcos Oliveira',role:'Técnico de manutenção'},{name:'Ana Paula Santos',role:'Técnica de laboratório'},{name:'Rafael Costa',role:'Analista de instrumentação'},{name:'Juliana Mendes',role:'Técnica de qualidade'}];
-const seedEquipment=[{name:'Cromatógrafo GC-01',code:'NUT-INS-014',category:'Instrumentação analítica',location:'Laboratório 02',status:'Operacional',icon:'◉'},{name:'Balança analítica BA-03',code:'NUT-MET-008',category:'Metrologia',location:'Sala de calibração',status:'Operacional',icon:'⚖'},{name:'Capela química CP-02',code:'NUT-LAB-021',category:'Segurança laboratorial',location:'Laboratório 01',status:'Operacional',icon:'⌂'},{name:'Estufa de secagem ES-01',code:'NUT-LAB-017',category:'Equipamento térmico',location:'Laboratório 03',status:'Atenção',icon:'▤'},{name:'pHmetro PH-05',code:'NUT-INS-032',category:'Instrumentação',location:'Laboratório 02',status:'Operacional',icon:'⌁'}];
-const iso=(d)=>{const x=new Date();x.setDate(x.getDate()+d);return x.toISOString().slice(0,10)};
-const seedServices=[{id:1,type:'Revisão',status:'Concluído',equipment:'Cromatógrafo GC-01',responsible:'Marcos Oliveira',date:iso(-1),nextDate:iso(90),details:'Verificação de fluxo do gás de arraste, limpeza do injetor e conferência de pressão. Parâmetros dentro da faixa de operação.',files:[]},{id:2,type:'Manutenção preventiva',status:'Concluído',equipment:'Balança analítica BA-03',responsible:'Ana Paula Santos',date:iso(-2),nextDate:iso(60),details:'Limpeza interna, nivelamento e verificação com massas padrão de 100 mg e 200 mg. Erro máximo observado: 0,2 mg.',files:[]},{id:3,type:'Ajuste',status:'Em andamento',equipment:'pHmetro PH-05',responsible:'Rafael Costa',date:iso(0),nextDate:'',details:'Calibração em andamento. Aguardando confirmação com soluções tampão pH 4,00, 7,00 e 10,00.',files:[]},{id:4,type:'Manutenção corretiva',status:'Aguardando peça',equipment:'Estufa de secagem ES-01',responsible:'Marcos Oliveira',date:iso(-3),nextDate:'',details:'Identificada oscilação no controlador de temperatura. Solicitada substituição do sensor PT100.',files:[]},{id:5,type:'Revisão',status:'Agendado',equipment:'Capela química CP-02',responsible:'Juliana Mendes',date:iso(3),nextDate:'',details:'Verificação programada do fluxo de exaustão e integridade dos filtros.',files:[]}];
-function load(key,fallback){try{const v=JSON.parse(localStorage.getItem('nutec_'+key));return v||fallback}catch{return fallback}}let members=load('members',seedMembers),equipment=load('equipment',seedEquipment),services=load('services',seedServices);function persist(){localStorage.setItem('nutec_members',JSON.stringify(members));localStorage.setItem('nutec_equipment',JSON.stringify(equipment));localStorage.setItem('nutec_services',JSON.stringify(services))}function dateFmt(s){if(!s)return '—';return new Date(s+'T12:00:00').toLocaleDateString('pt-BR')}function badge(status){let c=status==='Concluído'?'ok':status==='Em andamento'?'plan':status==='Agendado'?'wait':status==='Aguardando peça'?'urgent':'closed';return `<span class="pill ${c}">${status}</span>`}function initials(name){return name.split(' ').slice(0,2).map(s=>s[0]).join('').toUpperCase()}function monthServices(){const now=new Date();return services.filter(s=>{const d=new Date(s.date+'T12:00:00');return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear()})}document.getElementById('today').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});
-function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+name).classList.add('active');document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===name));document.getElementById('crumb').textContent={inicio:'Visão geral',servicos:'Ordens de serviço',equipamentos:'Equipamentos',relatorios:'Relatórios',equipe:'Equipe'}[name];if(name==='servicos')renderServices();if(name==='equipamentos')renderEquipment();if(name==='equipe')renderTeam();if(name==='relatorios')renderReports();if(name==='inicio')renderHome()}document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-function renderHome(){const month=monthServices(),open=services.filter(s=>s.status==='Em andamento'||s.status==='Aguardando peça').length,scheduled=services.filter(s=>s.status==='Agendado').length;document.getElementById('stats').innerHTML=`<div class="stat"><div class="stat-top">Serviços no mês <span class="stat-ico">◷</span></div><div class="stat-value">${month.length}</div><div class="stat-foot"><em>${services.filter(s=>s.status==='Concluído').length} concluídos</em> no histórico</div></div><div class="stat"><div class="stat-top">Em andamento <span class="stat-ico">◌</span></div><div class="stat-value">${open}</div><div class="stat-foot">Ordens em execução ou aguardando peça</div></div><div class="stat"><div class="stat-top">Agendados <span class="stat-ico">▦</span></div><div class="stat-value">${scheduled}</div><div class="stat-foot">Próximas atividades programadas</div></div><div class="stat"><div class="stat-top">Equipamentos <span class="stat-ico">▣</span></div><div class="stat-value">${equipment.length}</div><div class="stat-foot">Ativos acompanhados pelo NUTEC</div></div>`;
-const recent=[...services].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);document.getElementById('recent').innerHTML=recent.length?`<div class="table-wrap"><table class="table"><thead><tr><th>Atividade</th><th>Responsável</th><th>Data</th><th>Status</th></tr></thead><tbody>${recent.map(s=>`<tr><td><span class="asset">${s.type}</span><span class="sub">${s.equipment}</span></td><td>${s.responsible}</td><td>${dateFmt(s.date)}</td><td>${badge(s.status)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Nenhum serviço registrado.</div>';
-const counts=members.map(m=>({m,n:month.filter(s=>s.responsible===m.name).length})).sort((a,b)=>b.n-a.n),max=Math.max(...counts.map(x=>x.n),1);document.getElementById('team-summary').innerHTML=counts.length?counts.map((x,i)=>`<div class="team-row"><div class="member ${['','green','gold','red'][i%4]}">${initials(x.m.name)}</div><div class="team-info"><b>${x.m.name}</b><span>${x.m.role}</span><div class="bar"><i style="width:${x.n/max*100}%"></i></div></div><div class="count">${x.n}</div></div>`).join(''):'<div class="empty">Cadastre os integrantes da equipe.</div>';
-const upcoming=services.filter(s=>s.nextDate&&s.nextDate>=iso(0)).sort((a,b)=>a.nextDate.localeCompare(b.nextDate)).slice(0,4);document.getElementById('upcoming').innerHTML=upcoming.length?upcoming.map(s=>`<div class="feed-item"><div class="feed-ico">↻</div><div><div class="feed-title">${s.equipment}</div><div class="feed-desc">Revisão prevista · ${s.responsible}</div></div><div class="feed-time">${dateFmt(s.nextDate)}</div></div>`).join(''):'<div class="empty">Nenhuma revisão prevista cadastrada.</div>';
-document.getElementById('equip-summary').innerHTML=equipment.slice(0,4).map(e=>`<div class="feed-item"><div class="feed-ico">${e.icon||'▣'}</div><div><div class="feed-title">${e.name}</div><div class="feed-desc">${e.code} · ${e.location}</div></div>${badge(e.status==='Operacional'?'Concluído':'Aguardando peça')}</div>`).join('')||'<div class="empty">Nenhum equipamento cadastrado.</div>'}
-function renderServices(){
- const q=(document.getElementById('service-search')?.value||'').toLowerCase(),t=document.getElementById('type-filter')?.value||'',st=document.getElementById('status-filter')?.value||'';
- const rows=[...services].filter(s=>(!q||[s.type,s.equipment,s.responsible,s.details].join(' ').toLowerCase().includes(q))&&(!t||s.type===t)&&(!st||s.status===st)).sort((a,b)=>b.date.localeCompare(a.date));
- const body=rows.map(s=>{
-  const files=(s.files||[]).length?'<button class="btn soft" onclick="viewFiles('+s.id+')">📎 '+s.files.length+'</button>':'—';
-  const actions=isAdmin?'<button class="btn soft" onclick="openModal('+s.id+')">✎ Editar</button> <button class="btn" onclick="deleteService('+s.id+')">×</button>':'';
-  return '<tr><td><span class="asset">'+escapeText(s.type)+'</span><span class="sub">'+escapeText(s.details.slice(0,70))+(s.details.length>70?'…':'')+'</span></td><td>'+escapeText(s.equipment)+'</td><td>'+escapeText(s.responsible)+'</td><td>'+dateFmt(s.date)+'</td><td>'+badge(s.status)+'</td><td>'+files+'</td><td>'+actions+'</td></tr>'
- }).join('');
- document.getElementById('services-table').innerHTML=body?'<table class="table"><thead><tr><th>Serviço</th><th>Equipamento</th><th>Responsável</th><th>Data</th><th>Status</th><th>Anexos</th><th></th></tr></thead><tbody>'+body+'</tbody></table>':'<div class="empty">Nenhuma ordem corresponde aos filtros.</div>'
-}
-function renderTeam(){const counts=members.map(m=>({m,n:services.filter(s=>s.responsible===m.name).length,done:services.filter(s=>s.responsible===m.name&&s.status==='Concluído').length}));document.getElementById('team-page').innerHTML=counts.length?counts.map((x,i)=>`<div class="team-row" style="padding:16px 6px"><div class="member ${['','green','gold','red'][i%4]}" style="width:40px;height:40px">${initials(x.m.name)}</div><div class="team-info"><b>${x.m.name}</b><span>${x.m.role}</span></div><span class="mini-tag">${x.done} concluídos</span><div class="count" style="min-width:85px;text-align:right">${x.n} serviços</div></div>`).join(''):'<div class="empty">Equipe ainda não cadastrada.</div>'}
-function renderReports(){const month=monthServices(),done=services.filter(s=>s.status==='Concluído').length;document.getElementById('report-stats').innerHTML=`<div class="stat"><div class="stat-top">Total de serviços</div><div class="stat-value">${services.length}</div><div class="stat-foot">Registros no histórico</div></div><div class="stat"><div class="stat-top">No mês atual</div><div class="stat-value">${month.length}</div><div class="stat-foot">Por data de execução</div></div><div class="stat"><div class="stat-top">Concluídos</div><div class="stat-value">${done}</div><div class="stat-foot">${services.length?Math.round(done/services.length*100):0}% do total</div></div><div class="stat"><div class="stat-top">Responsáveis ativos</div><div class="stat-value">${new Set(services.map(s=>s.responsible)).size}</div><div class="stat-foot">Com pelo menos um registro</div></div>`;document.getElementById('report-count').textContent=`${services.length} registros`;document.getElementById('report-table').innerHTML=services.length?`<table class="table"><thead><tr><th>Data</th><th>Tipo</th><th>Equipamento</th><th>Responsável</th><th>Especificações</th><th>Status</th><th>Anexos</th></tr></thead><tbody>${[...services].sort((a,b)=>b.date.localeCompare(a.date)).map(s=>`<tr><td>${dateFmt(s.date)}</td><td>${s.type}</td><td>${s.equipment}</td><td>${s.responsible}</td><td style="min-width:230px">${s.details}</td><td>${badge(s.status)}</td><td>${(s.files||[]).length?`<button class="btn soft" onclick="viewFiles(${s.id})">📎 ${s.files.length}</button>`:'—'}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Adicione ordens de serviço para montar o relatório.</div>'}
-function fillSelects(){const es=document.getElementById('equipment-select'),rs=document.getElementById('responsible-select');es.innerHTML='<option value="">Selecione um equipamento</option>'+equipment.map(e=>`<option>${e.name}</option>`).join('');rs.innerHTML='<option value="">Selecione o responsável</option>'+members.map(m=>`<option>${m.name}</option>`).join('')}
-function openModal(){fillSelects();document.getElementById('service-form').reset();document.getElementById('modal-bg').classList.add('show')}function closeModal(){document.getElementById('modal-bg').classList.remove('show')}function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
-document.getElementById('service-form').addEventListener('submit',async ev=>{ev.preventDefault();const f=ev.currentTarget,d=Object.fromEntries(new FormData(f).entries()),files=Array.from(f.files.files);let attached=[];for(const file of files){if(file.size>1_500_000){toast('Arquivo acima de 1,5 MB ignorado: '+file.name);continue}attached.push({name:file.name,type:file.type,data:await new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(file)})})}services.push({id:Date.now(),...d,files:attached});persist();closeModal();renderHome();renderServices();toast('Ordem de serviço salva.')});function viewFiles(id){const s=services.find(x=>x.id===id);if(!s)return;if(!s.files?.length){toast('Sem anexos.');return}const win=window.open('','_blank');win.document.write(`<title>Anexos · ${s.equipment}</title><body style="font:14px sans-serif;padding:24px"><h2>Anexos · ${s.equipment}</h2>${s.files.map(f=>`<p><a href="${f.data}" download="${f.name}">${f.name}</a></p>`).join('')}</body>`)}function deleteService(id){if(!confirm('Excluir este registro de serviço?'))return;services=services.filter(s=>s.id!==id);persist();renderHome();renderServices();renderReports();toast('Registro excluído.')}
-function addEquipment(){const name=prompt('Nome do equipamento ou ativo:');if(!name)return;const code=prompt('Código patrimonial:')||'Sem código',category=prompt('Categoria:')||'Equipamento técnico',location=prompt('Localização:')||'NUTEC';equipment.push({name,code,category,location,status:'Operacional',icon:'▣'});persist();renderEquipment();renderHome();toast('Equipamento adicionado.')};function addMember(){const name=prompt('Nome completo do integrante:');if(!name)return;const role=prompt('Função no setor:')||'Equipe NUTEC';members.push({name,role});persist();renderTeam();renderHome();fillSelects();toast('Integrante adicionado.')}
-function downloadCSV(){const rows=[['Data','Tipo','Status','Equipamento','Responsável','Especificações','Próxima revisão','Anexos'],...services.map(s=>[s.date,s.type,s.status,s.equipment,s.responsible,s.details,s.nextDate,(s.files||[]).map(f=>f.name).join('; ')]),];const csv='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x||'').replaceAll('"','""')+'"').join(';')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='relatorio-nutec.csv';a.click();URL.revokeObjectURL(a.href)}
+const LEGACY_SEED_MEMBERS = new Set(['Marcos Oliveira', 'Ana Paula Santos', 'Rafael Costa', 'Juliana Mendes']);
+const LEGACY_SEED_EQUIPMENT = new Set(['Cromatógrafo GC-01', 'Balança analítica BA-03', 'Capela química CP-02', 'Estufa de secagem ES-01', 'pHmetro PH-05']);
+const LEGACY_SEED_SERVICE_IDS = new Set([1, 2, 3, 4, 5]);
 
-function applyTheme(){const dark=localStorage.getItem('nutec_theme')==='dark';document.body.classList.toggle('dark',dark);const b=document.getElementById('theme-button');if(b){b.textContent=dark?'☼ Modo claro':'☾ Modo escuro';b.title=dark?'Ativar modo claro':'Ativar modo escuro';b.setAttribute('aria-label',b.title)}}function toggleTheme(){const dark=!document.body.classList.contains('dark');localStorage.setItem('nutec_theme',dark?'dark':'light');applyTheme()}
-let isAdmin=false,editingServiceId=null;
-const escapeText=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-async function passwordDigest(value){const bytes=new TextEncoder().encode(value),hash=await crypto.subtle.digest('SHA-256',bytes);return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')}
-function openAdmin(){
- if(isAdmin){isAdmin=false;updateAdminUI();toast('Acesso de administrador encerrado.');return}
- const setup=!localStorage.getItem('nutec_admin_pin');
- document.getElementById('admin-title').textContent=setup?'Criar acesso de administrador':'Acesso de administrador';
- document.getElementById('admin-message').textContent=setup?'Crie uma senha para liberar a edição de serviços, equipe e equipamentos neste navegador. Esta senha só bloqueia a interface local; para proteger dados de verdade e compartilhar com a equipe será necessário um servidor com autenticação.':'Digite sua senha para liberar as funções administrativas.';
- document.getElementById('admin-password-label').textContent=setup?'Criar senha':'Senha';
- document.getElementById('admin-password').value='';
- document.getElementById('admin-password').autocomplete=setup?'new-password':'current-password';
- document.getElementById('admin-confirm-wrap').style.display=setup?'flex':'none';
- document.getElementById('admin-confirm').required=setup;
- document.getElementById('admin-submit').textContent=setup?'Criar acesso':'Entrar';
- document.getElementById('admin-modal-bg').classList.add('show')
-}
-function closeAdmin(){document.getElementById('admin-modal-bg').classList.remove('show')}
-document.getElementById('admin-form').addEventListener('submit',async ev=>{
- ev.preventDefault();const pwd=document.getElementById('admin-password').value,setup=!localStorage.getItem('nutec_admin_pin');
- if(setup){if(pwd.length<6){toast('Use uma senha com pelo menos 6 caracteres.');return}if(pwd!==document.getElementById('admin-confirm').value){toast('As senhas não conferem.');return}localStorage.setItem('nutec_admin_pin',await passwordDigest(pwd));isAdmin=true}
- else if(await passwordDigest(pwd)===localStorage.getItem('nutec_admin_pin'))isAdmin=true;
- else{toast('Senha incorreta.');return}
- closeAdmin();updateAdminUI();toast('Acesso de administrador liberado.')
-});
-function updateAdminUI(){
- const b=document.getElementById('admin-button');b.textContent=isAdmin?'🔓 Administrador · Sair':'🔒 Acesso administrador';b.title=isAdmin?'Sair do modo administrador':'Acesso administrador';b.setAttribute('aria-label',b.title);b.classList.toggle('soft',isAdmin);
- renderServices();renderTeam();renderEquipment()
-}
-function fillSelects(){
- const es=document.getElementById('equipment-select'),rs=document.getElementById('responsible-select');
- es.innerHTML='<option value="">Selecione um equipamento</option>'+equipment.map(e=>'<option value="'+escapeText(e.name)+'">'+escapeText(e.name)+'</option>').join('')+'<option value="__custom__">＋ Digitar outro equipamento…</option>';
- rs.innerHTML='<option value="">Selecione o responsável</option>'+members.map(m=>'<option>'+escapeText(m.name)+'</option>').join('')
-}
-function toggleCustomEquipment(){
- const custom=document.getElementById('equipment-select').value==='__custom__',input=document.getElementById('custom-equipment');
- input.style.display=custom?'block':'none';input.required=custom;
- document.getElementById('equipment-value').value=custom?input.value.trim():document.getElementById('equipment-select').value
-}
-document.getElementById('custom-equipment').addEventListener('input',e=>document.getElementById('equipment-value').value=e.target.value.trim());
-document.getElementById('equipment-select').addEventListener('change',()=>{
- const sel=document.getElementById('equipment-select');
- if(sel.value!=='__custom__')document.getElementById('equipment-value').value=sel.value
-});
-function openModal(id){
- editingServiceId=id||null;fillSelects();const form=document.getElementById('service-form');form.reset();
- document.getElementById('custom-equipment').style.display='none';document.getElementById('custom-equipment').required=false;
- document.getElementById('modal-title').textContent=id?'Editar ordem de serviço':'Nova ordem de serviço';
- if(id){
-  if(!isAdmin){toast('Acesse como administrador para editar.');return}
-  const s=services.find(x=>x.id===id);if(!s)return;
-  ['type','status','responsible','date','nextDate','details'].forEach(k=>form.elements[k].value=s[k]||'');
-  const select=document.getElementById('equipment-select');
-  if(equipment.some(e=>e.name===s.equipment)){select.value=s.equipment;document.getElementById('equipment-value').value=s.equipment}
-  else{select.value='__custom__';toggleCustomEquipment();document.getElementById('custom-equipment').value=s.equipment;document.getElementById('equipment-value').value=s.equipment}
- }
- document.getElementById('modal-bg').classList.add('show')
-}
-function renderServices(){
- const q=(document.getElementById('service-search')?.value||'').toLowerCase(),t=document.getElementById('type-filter')?.value||'',st=document.getElementById('status-filter')?.value||'';
- const rows=[...services].filter(s=>(!q||[s.type,s.equipment,s.responsible,s.details].join(' ').toLowerCase().includes(q))&&(!t||s.type===t)&&(!st||s.status===st)).sort((a,b)=>b.date.localeCompare(a.date));
- const body=rows.map(s=>{
-  const files=(s.files||[]).length?'<button class="btn soft" onclick="viewFiles('+s.id+')">📎 '+s.files.length+'</button>':'—';
-  const actions=isAdmin?'<button class="btn soft" onclick="openModal('+s.id+')">✎ Editar</button> <button class="btn" onclick="deleteService('+s.id+')">×</button>':'';
-  return '<tr><td><span class="asset">'+escapeText(s.type)+'</span><span class="sub">'+escapeText(s.details.slice(0,70))+(s.details.length>70?'…':'')+'</span></td><td>'+escapeText(s.equipment)+'</td><td>'+escapeText(s.responsible)+'</td><td>'+dateFmt(s.date)+'</td><td>'+badge(s.status)+'</td><td>'+files+'</td><td>'+actions+'</td></tr>'
- }).join('');
- document.getElementById('services-table').innerHTML=body?'<table class="table"><thead><tr><th>Serviço</th><th>Equipamento</th><th>Responsável</th><th>Data</th><th>Status</th><th>Anexos</th><th></th></tr></thead><tbody>'+body+'</tbody></table>':'<div class="empty">Nenhuma ordem corresponde aos filtros.</div>'
-}
-function renderTeam(){
- const counts=members.map((m,i)=>({m,i,n:services.filter(s=>s.responsible===m.name).length,done:services.filter(s=>s.responsible===m.name&&s.status==='Concluído').length}));
- document.getElementById('team-page').innerHTML=counts.length?counts.map((x,i)=>'<div class="team-row" style="padding:16px 6px"><div class="member '+['','green','gold','red'][i%4]+'" style="width:40px;height:40px">'+escapeText(initials(x.m.name))+'</div><div class="team-info"><b>'+escapeText(x.m.name)+'</b><span>'+escapeText(x.m.role)+'</span></div><span class="mini-tag">'+x.done+' concluídos</span><div class="count" style="min-width:85px;text-align:right">'+x.n+' serviços</div>'+(isAdmin?'<button class="btn soft" onclick="editMember('+x.i+')">Editar</button> <button class="btn" onclick="removeMember('+x.i+')">×</button>':'')+'</div>').join(''):'<div class="empty">Equipe ainda não cadastrada.</div>'
-}
-function renderEquipment(){
- document.getElementById('equipment-grid').innerHTML=equipment.length?equipment.map((e,i)=>'<article class="equip-card"><div class="equip-top"><div class="equip-icon">'+escapeText(e.icon||'▣')+'</div>'+badge(e.status==='Operacional'?'Concluído':'Aguardando peça')+'</div><h3>'+escapeText(e.name)+'</h3><p>'+escapeText(e.category)+'</p><div class="equip-meta"><span>'+escapeText(e.code)+'</span><span>'+escapeText(e.location)+'</span></div><div class="tag-row"><span class="mini-tag">'+services.filter(s=>s.equipment===e.name).length+' serviços registrados</span>'+(isAdmin?'<button class="btn soft" onclick="editEquipment('+i+')">Editar</button> <button class="btn" onclick="removeEquipment('+i+')">×</button>':'')+'</div></article>').join(''):'<div class="empty">Nenhum equipamento cadastrado.</div>'
-}
-function addEquipment(){
- if(!isAdmin){toast('Acesse como administrador para cadastrar equipamentos.');return}
- const name=prompt('Nome do equipamento ou ativo:');if(!name)return;
- const code=prompt('Código patrimonial:')||'Sem código',category=prompt('Categoria:')||'Equipamento técnico',location=prompt('Localização:')||'NUTEC';
- equipment.push({name:name.trim(),code,category,location,status:'Operacional',icon:'▣'});persist();fillSelects();renderEquipment();renderHome();toast('Equipamento adicionado.')
-}
-function editEquipment(i){
- if(!isAdmin)return;const e=equipment[i],old=e.name,name=prompt('Nome do equipamento:',e.name);if(!name)return;
- const code=prompt('Código patrimonial:',e.code),category=prompt('Categoria:',e.category),location=prompt('Localização:',e.location);
- equipment[i]={...e,name:name.trim(),code:code||e.code,category:category||e.category,location:location||e.location};
- services.forEach(s=>{if(s.equipment===old)s.equipment=name.trim()});
- persist();fillSelects();renderEquipment();renderHome();renderServices();toast('Equipamento atualizado.')
-}
-function removeEquipment(i){
- if(!isAdmin)return;const e=equipment[i];if(services.some(s=>s.equipment===e.name)){toast('Há serviços vinculados. Mantenha o equipamento ou edite os serviços antes.');return}
- if(!confirm('Remover '+e.name+' da lista?'))return;equipment.splice(i,1);persist();fillSelects();renderEquipment();renderHome();toast('Equipamento removido.')
-}
-function addMember(){
- if(!isAdmin){toast('Acesse como administrador para gerenciar a equipe.');return}
- const name=prompt('Nome completo do integrante:');if(!name)return;
- const role=prompt('Função no setor:')||'Equipe NUTEC';members.push({name:name.trim(),role});persist();fillSelects();renderTeam();renderHome();toast('Integrante adicionado.')
-}
-function editMember(i){
- if(!isAdmin)return;const m=members[i],old=m.name,name=prompt('Nome completo:',m.name);if(!name)return;
- const role=prompt('Função:',m.role)||m.role;members[i]={name:name.trim(),role};
- services.forEach(s=>{if(s.responsible===old)s.responsible=name.trim()});
- persist();fillSelects();renderTeam();renderHome();renderServices();toast('Integrante atualizado.')
-}
-function removeMember(i){
- if(!isAdmin)return;const m=members[i];
- if(services.some(s=>s.responsible===m.name)){toast('Este integrante possui serviços registrados. Edite o nome ou mantenha no histórico.');return}
- if(!confirm('Remover '+m.name+' da equipe?'))return;members.splice(i,1);persist();fillSelects();renderTeam();renderHome();toast('Integrante removido.')
-}
-function deleteService(id){
- if(!isAdmin){toast('Acesse como administrador para excluir.');return}
- if(!confirm('Excluir este registro de serviço?'))return;services=services.filter(s=>s.id!==id);persist();renderHome();renderServices();renderReports();toast('Registro excluído.')
-}
-document.getElementById('service-form').addEventListener('submit',async ev=>{
- ev.preventDefault();ev.stopImmediatePropagation();const form=ev.currentTarget,data=Object.fromEntries(new FormData(form).entries());
- data.equipment=document.getElementById('equipment-value').value.trim();if(!data.equipment){toast('Selecione ou digite o equipamento.');return}
- const files=Array.from(form.elements.files.files);let attached=editingServiceId?(services.find(s=>s.id===editingServiceId)?.files||[]):[];
- for(const file of files){if(file.size>1500000){toast('Arquivo acima de 1,5 MB ignorado: '+file.name);continue}attached.push({name:file.name,type:file.type,data:await new Promise(resolve=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.readAsDataURL(file)})})}
- if(editingServiceId){const i=services.findIndex(s=>s.id===editingServiceId);services[i]={...services[i],...data,files:attached};editingServiceId=null}
- else services.push({id:Date.now(),...data,files:attached});
- persist();closeModal();renderHome();renderServices();renderReports();toast('Ordem de serviço salva.')
-},true);
-applyTheme();updateAdminUI();
+const iso = (d = 0) => {
+  const x = new Date();
+  x.setDate(x.getDate() + d);
+  return x.toISOString().slice(0, 10);
+};
 
-persist();renderHome();
+const escapeText = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[ch]));
+
+function load(key, fallback) {
+  try {
+    const raw = localStorage.getItem('nutec_' + key);
+    if (raw === null) return fallback;
+    const v = JSON.parse(raw);
+    return Array.isArray(v) ? v : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+let members = load('members', []);
+let equipment = load('equipment', []);
+let services = load('services', []);
+
+function clearLegacyExamplesOnce() {
+  if (localStorage.getItem('nutec_clean_v1') === '1') return;
+  members = members.filter(m => m && !LEGACY_SEED_MEMBERS.has(m.name));
+  equipment = equipment.filter(e => e && !LEGACY_SEED_EQUIPMENT.has(e.name));
+  services = services.filter(s => s && !(LEGACY_SEED_SERVICE_IDS.has(s.id) && (LEGACY_SEED_EQUIPMENT.has(s.equipment) || LEGACY_SEED_MEMBERS.has(s.responsible))));
+  try {
+    localStorage.setItem('nutec_members', JSON.stringify(members));
+    localStorage.setItem('nutec_equipment', JSON.stringify(equipment));
+    localStorage.setItem('nutec_services', JSON.stringify(services));
+    localStorage.setItem('nutec_clean_v1', '1');
+  } catch {}
+}
+clearLegacyExamplesOnce();
+
+function persist() {
+  try {
+    localStorage.setItem('nutec_members', JSON.stringify(members));
+    localStorage.setItem('nutec_equipment', JSON.stringify(equipment));
+    localStorage.setItem('nutec_services', JSON.stringify(services));
+    return true;
+  } catch (err) {
+    console.error('Falha ao salvar dados no navegador:', err);
+    toast('Não foi possível salvar. O armazenamento do navegador pode estar cheio ou bloqueado.');
+    return false;
+  }
+}
+
+function dateFmt(s) {
+  if (!s) return '—';
+  const d = new Date(s + 'T12:00:00');
+  return Number.isNaN(d.getTime()) ? escapeText(s) : d.toLocaleDateString('pt-BR');
+}
+
+function badge(status) {
+  const c = (status === 'Concluído' || status === 'Operacional') ? 'ok'
+    : status === 'Em andamento' ? 'plan'
+    : (status === 'Agendado' || status === 'Atenção') ? 'wait'
+    : (status === 'Aguardando peça' || status === 'Em manutenção') ? 'urgent'
+    : 'closed';
+  return '<span class="pill ' + c + '">' + escapeText(status) + '</span>';
+}
+
+function initials(name) {
+  const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+  return parts.slice(0, 2).map(s => s[0]).join('').toUpperCase() || '?';
+}
+
+function monthServices() {
+  const now = new Date();
+  return services.filter(s => {
+    const d = new Date(s.date + 'T12:00:00');
+    return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+  });
+}
+
+document.getElementById('today').textContent = new Date().toLocaleDateString('pt-BR', {
+  weekday: 'short', day: '2-digit', month: 'short', year: 'numeric'
+});
+
+let toastTimer = null;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// --- Tema ---
+function applyTheme() {
+  const dark = localStorage.getItem('nutec_theme') === 'dark';
+  document.body.classList.toggle('dark', dark);
+  const b = document.getElementById('theme-button');
+  if (b) {
+    b.textContent = dark ? '☼ Modo claro' : '☾ Modo escuro';
+    b.title = dark ? 'Ativar modo claro' : 'Ativar modo escuro';
+    b.setAttribute('aria-label', b.title);
+  }
+}
+
+function toggleTheme() {
+  const dark = !document.body.classList.contains('dark');
+  localStorage.setItem('nutec_theme', dark ? 'dark' : 'light');
+  applyTheme();
+}
+
+// --- Administrador (edição liberada por padrão se não houver senha; sessão persistida quando houver senha) ---
+const hasAdminPin = () => Boolean(localStorage.getItem('nutec_admin_pin'));
+let isAdmin = !hasAdminPin() || localStorage.getItem('nutec_admin_unlocked') === '1';
+let pendingAdminAction = null;
+
+async function passwordDigest(value) {
+  if (window.crypto && crypto.subtle) {
+    const bytes = new TextEncoder().encode(value);
+    const hash = await crypto.subtle.digest('SHA-256', bytes);
+    return Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('');
+  }
+  return 'plain:' + value;
+}
+
+function requireAdmin(action) {
+  if (isAdmin) return true;
+  pendingAdminAction = action || null;
+  openAdmin(true);
+  return false;
+}
+
+function openAdmin(fromProtectedAction) {
+  const pinExists = hasAdminPin();
+  if (pinExists && isAdmin && !fromProtectedAction) {
+    isAdmin = false;
+    localStorage.setItem('nutec_admin_unlocked', '0');
+    updateAdminUI();
+    toast('Modo edição bloqueado. Digite a senha para editar novamente.');
+    return;
+  }
+  const setup = !pinExists;
+  document.getElementById('admin-title').textContent = setup ? 'Proteger edição com senha' : 'Acesso de administrador';
+  document.getElementById('admin-message').textContent = setup
+    ? 'A edição já está liberada. Se quiser bloquear alterações neste navegador, crie uma senha local abaixo.'
+    : 'Digite sua senha para liberar a edição de ordens, equipe e equipamentos neste navegador.';
+  document.getElementById('admin-password-label').textContent = setup ? 'Criar senha (mín. 6 caracteres)' : 'Senha';
+  document.getElementById('admin-password').value = '';
+  document.getElementById('admin-password').autocomplete = setup ? 'new-password' : 'current-password';
+  document.getElementById('admin-confirm').value = '';
+  document.getElementById('admin-confirm-wrap').style.display = setup ? 'flex' : 'none';
+  document.getElementById('admin-confirm').required = setup;
+  document.getElementById('admin-submit').textContent = setup ? 'Ativar proteção' : 'Desbloquear';
+  document.getElementById('admin-reset-btn').style.display = pinExists ? 'inline-flex' : 'none';
+  document.getElementById('admin-modal-bg').classList.add('show');
+  setTimeout(() => document.getElementById('admin-password').focus(), 30);
+}
+
+function closeAdmin() {
+  pendingAdminAction = null;
+  document.getElementById('admin-modal-bg').classList.remove('show');
+}
+
+function resetAdminPin() {
+  localStorage.removeItem('nutec_admin_pin');
+  localStorage.removeItem('nutec_admin_unlocked');
+  isAdmin = true;
+  const next = pendingAdminAction;
+  closeAdmin();
+  updateAdminUI();
+  toast('Senha local removida. Edição liberada.');
+  if (typeof next === 'function') next();
+}
+
+document.getElementById('admin-form').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const pwd = document.getElementById('admin-password').value;
+  const setup = !hasAdminPin();
+  if (setup) {
+    if (pwd.length < 6) {
+      toast('Use uma senha com pelo menos 6 caracteres.');
+      return;
+    }
+    if (pwd !== document.getElementById('admin-confirm').value) {
+      toast('As senhas não conferem.');
+      return;
+    }
+    localStorage.setItem('nutec_admin_pin', await passwordDigest(pwd));
+    localStorage.setItem('nutec_admin_unlocked', '1');
+    isAdmin = true;
+    closeAdmin();
+    updateAdminUI();
+    toast('Proteção por senha configurada (sessão liberada).');
+    return;
+  }
+  const digest = await passwordDigest(pwd);
+  if (digest === localStorage.getItem('nutec_admin_pin')) {
+    isAdmin = true;
+    localStorage.setItem('nutec_admin_unlocked', '1');
+    const next = pendingAdminAction;
+    closeAdmin();
+    updateAdminUI();
+    toast('Acesso de administrador liberado.');
+    if (typeof next === 'function') next();
+  } else {
+    toast('Senha incorreta.');
+  }
+});
+
+function updateAdminUI() {
+  const b = document.getElementById('admin-button');
+  const pinExists = hasAdminPin();
+  if (!pinExists) {
+    b.textContent = '🔓 Edição liberada';
+    b.title = 'Edição liberada · clique para proteger com senha';
+  } else if (isAdmin) {
+    b.textContent = '🔓 Administrador · Bloquear';
+    b.title = 'Bloquear edição com senha';
+  } else {
+    b.textContent = '🔒 Acesso administrador';
+    b.title = 'Desbloquear modo administrador';
+  }
+  b.setAttribute('aria-label', b.title);
+  b.classList.toggle('soft', isAdmin);
+  renderAll();
+}
+
+// --- Modal de confirmação ---
+let confirmCallback = null;
+function openConfirm(title, message, okLabel, onConfirm) {
+  document.getElementById('confirm-title').textContent = title;
+  document.getElementById('confirm-message').textContent = message;
+  document.getElementById('confirm-ok').textContent = okLabel || 'Confirmar';
+  confirmCallback = onConfirm;
+  document.getElementById('confirm-modal-bg').classList.add('show');
+}
+function closeConfirm() {
+  confirmCallback = null;
+  document.getElementById('confirm-modal-bg').classList.remove('show');
+}
+document.getElementById('confirm-ok').addEventListener('click', () => {
+  const fn = confirmCallback;
+  closeConfirm();
+  if (typeof fn === 'function') fn();
+});
+
+// --- Navegação ---
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === name));
+  document.getElementById('crumb').textContent = {
+    inicio: 'Visão geral',
+    servicos: 'Ordens de serviço',
+    equipamentos: 'Equipamentos',
+    relatorios: 'Relatórios',
+    equipe: 'Equipe'
+  }[name];
+  renderAll();
+}
+document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => showPage(b.dataset.page));
+
+// --- Renderização ---
+function renderAll() {
+  renderHome();
+  renderServices();
+  renderEquipment();
+  renderTeam();
+  renderReports();
+  fillSelects();
+}
+
+function renderHome() {
+  const month = monthServices();
+  const open = services.filter(s => s.status === 'Em andamento' || s.status === 'Aguardando peça').length;
+  const scheduled = services.filter(s => s.status === 'Agendado').length;
+  const doneCount = services.filter(s => s.status === 'Concluído').length;
+
+  document.getElementById('stats').innerHTML =
+    '<div class="stat"><div class="stat-top">Serviços no mês <span class="stat-ico">◷</span></div><div class="stat-value">' + month.length + '</div><div class="stat-foot"><em>' + doneCount + ' concluídos</em> no histórico</div></div>' +
+    '<div class="stat"><div class="stat-top">Em andamento <span class="stat-ico">◌</span></div><div class="stat-value">' + open + '</div><div class="stat-foot">Ordens em execução ou aguardando peça</div></div>' +
+    '<div class="stat"><div class="stat-top">Agendados <span class="stat-ico">▦</span></div><div class="stat-value">' + scheduled + '</div><div class="stat-foot">Próximas atividades programadas</div></div>' +
+    '<div class="stat"><div class="stat-top">Equipamentos <span class="stat-ico">▣</span></div><div class="stat-value">' + equipment.length + '</div><div class="stat-foot">Ativos acompanhados pelo NUTEC</div></div>';
+
+  const recent = [...services].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 5);
+  document.getElementById('recent').innerHTML = recent.length
+    ? '<div class="table-wrap"><table class="table"><thead><tr><th>Atividade</th><th>Responsável</th><th>Data</th><th>Status</th></tr></thead><tbody>' +
+      recent.map(s =>
+        '<tr><td><span class="asset">' + escapeText(s.type) + '</span><span class="sub">' + escapeText(s.equipment) + '</span></td>' +
+        '<td>' + escapeText(s.responsible) + '</td><td>' + dateFmt(s.date) + '</td><td>' + badge(s.status) + '</td></tr>'
+      ).join('') + '</tbody></table></div>'
+    : '<div class="empty">Nenhum serviço registrado.</div>';
+
+  const counts = members.map(m => ({ m, n: month.filter(s => s.responsible === m.name).length })).sort((a, b) => b.n - a.n);
+  const max = Math.max(...counts.map(x => x.n), 1);
+  document.getElementById('team-summary').innerHTML = counts.length
+    ? counts.map((x, i) =>
+        '<div class="team-row"><div class="member ' + ['', 'green', 'gold', 'red'][i % 4] + '">' + escapeText(initials(x.m.name)) + '</div>' +
+        '<div class="team-info"><b>' + escapeText(x.m.name) + '</b><span>' + escapeText(x.m.role) + '</span>' +
+        '<div class="bar"><i style="width:' + (x.n / max * 100) + '%"></i></div></div><div class="count">' + x.n + '</div></div>'
+      ).join('')
+    : '<div class="empty">Cadastre os integrantes da equipe.</div>';
+
+  const upcoming = services.filter(s => s.nextDate && s.nextDate >= iso(0)).sort((a, b) => a.nextDate.localeCompare(b.nextDate)).slice(0, 4);
+  document.getElementById('upcoming').innerHTML = upcoming.length
+    ? upcoming.map(s =>
+        '<div class="feed-item"><div class="feed-ico">↻</div><div><div class="feed-title">' + escapeText(s.equipment) + '</div>' +
+        '<div class="feed-desc">Revisão prevista · ' + escapeText(s.responsible) + '</div></div><div class="feed-time">' + dateFmt(s.nextDate) + '</div></div>'
+      ).join('')
+    : '<div class="empty">Nenhuma revisão prevista cadastrada.</div>';
+
+  document.getElementById('equip-summary').innerHTML = equipment.length
+    ? equipment.slice(0, 4).map(e =>
+        '<div class="feed-item"><div class="feed-ico">' + escapeText(e.icon || '▣') + '</div><div><div class="feed-title">' + escapeText(e.name) + '</div>' +
+        '<div class="feed-desc">' + escapeText(e.code) + ' · ' + escapeText(e.location) + '</div></div>' + badge(e.status || 'Operacional') + '</div>'
+      ).join('')
+    : '<div class="empty">Nenhum equipamento cadastrado.</div>';
+}
+
+function renderServices() {
+  const q = (document.getElementById('service-search')?.value || '').toLowerCase();
+  const t = document.getElementById('type-filter')?.value || '';
+  const st = document.getElementById('status-filter')?.value || '';
+  const rows = [...services]
+    .filter(s => (!q || [s.type, s.equipment, s.responsible, s.details].join(' ').toLowerCase().includes(q)) && (!t || s.type === t) && (!st || s.status === st))
+    .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+  const body = rows.map(s => {
+    const files = (s.files || []).length ? '<button class="btn soft" type="button" onclick="viewFiles(' + s.id + ')">📎 ' + s.files.length + '</button>' : '—';
+    const actions = '<div class="row-actions"><button class="btn soft" type="button" onclick="openModal(' + s.id + ')">✎ Editar</button><button class="btn" type="button" title="Excluir" onclick="deleteService(' + s.id + ')">×</button></div>';
+    return '<tr><td><span class="asset">' + escapeText(s.type) + '</span><span class="sub">' + escapeText((s.details || '').slice(0, 70)) + ((s.details || '').length > 70 ? '…' : '') + '</span></td>' +
+      '<td>' + escapeText(s.equipment) + '</td><td>' + escapeText(s.responsible) + '</td><td>' + dateFmt(s.date) + '</td><td>' + badge(s.status) + '</td><td>' + files + '</td><td>' + actions + '</td></tr>';
+  }).join('');
+
+  document.getElementById('services-table').innerHTML = body
+    ? '<table class="table"><thead><tr><th>Serviço</th><th>Equipamento</th><th>Responsável</th><th>Data</th><th>Status</th><th>Anexos</th><th></th></tr></thead><tbody>' + body + '</tbody></table>'
+    : '<div class="empty">' + (services.length ? 'Nenhuma ordem corresponde aos filtros.' : 'Nenhuma ordem de serviço cadastrada ainda.') + '</div>';
+}
+
+function renderEquipment() {
+  document.getElementById('equipment-grid').innerHTML = equipment.length
+    ? equipment.map((e, i) =>
+        '<article class="equip-card"><div class="equip-top"><div class="equip-icon">' + escapeText(e.icon || '▣') + '</div>' + badge(e.status || 'Operacional') + '</div>' +
+        '<h3>' + escapeText(e.name) + '</h3><p>' + escapeText(e.category || 'Equipamento técnico') + '</p>' +
+        '<div class="equip-meta"><span>' + escapeText(e.code || 'Sem código') + '</span><span>' + escapeText(e.location || 'NUTEC') + '</span></div>' +
+        '<div class="tag-row"><span class="mini-tag">' + services.filter(s => s.equipment === e.name).length + ' serviços registrados</span>' +
+        '<div class="row-actions" style="margin-left:auto"><button class="btn soft" type="button" onclick="editEquipment(' + i + ')">Editar</button><button class="btn" type="button" title="Remover" onclick="removeEquipment(' + i + ')">×</button></div></div></article>'
+      ).join('')
+    : '<div class="empty" style="grid-column:1/-1">Nenhum equipamento cadastrado. Clique em "＋ Novo equipamento" para começar.</div>';
+}
+
+function renderTeam() {
+  const counts = members.map((m, i) => ({
+    m, i,
+    n: services.filter(s => s.responsible === m.name).length,
+    done: services.filter(s => s.responsible === m.name && s.status === 'Concluído').length
+  }));
+  document.getElementById('team-page').innerHTML = counts.length
+    ? counts.map((x, i) =>
+        '<div class="team-row" style="padding:16px 6px"><div class="member ' + ['', 'green', 'gold', 'red'][i % 4] + '" style="width:40px;height:40px">' + escapeText(initials(x.m.name)) + '</div>' +
+        '<div class="team-info"><b>' + escapeText(x.m.name) + '</b><span>' + escapeText(x.m.role || 'Equipe NUTEC') + '</span></div>' +
+        '<span class="mini-tag">' + x.done + ' concluídos</span><div class="count" style="min-width:85px;text-align:right">' + x.n + ' serviços</div>' +
+        '<div class="row-actions"><button class="btn soft" type="button" onclick="editMember(' + x.i + ')">Editar</button><button class="btn" type="button" title="Remover" onclick="removeMember(' + x.i + ')">×</button></div></div>'
+      ).join('')
+    : '<div class="empty">Equipe ainda não cadastrada. Clique em "＋ Adicionar pessoa" para incluir integrantes.</div>';
+}
+
+function renderReports() {
+  const month = monthServices();
+  const done = services.filter(s => s.status === 'Concluído').length;
+  document.getElementById('report-stats').innerHTML =
+    '<div class="stat"><div class="stat-top">Total de serviços</div><div class="stat-value">' + services.length + '</div><div class="stat-foot">Registros no histórico</div></div>' +
+    '<div class="stat"><div class="stat-top">No mês atual</div><div class="stat-value">' + month.length + '</div><div class="stat-foot">Por data de execução</div></div>' +
+    '<div class="stat"><div class="stat-top">Concluídos</div><div class="stat-value">' + done + '</div><div class="stat-foot">' + (services.length ? Math.round(done / services.length * 100) : 0) + '% do total</div></div>' +
+    '<div class="stat"><div class="stat-top">Responsáveis ativos</div><div class="stat-value">' + new Set(services.map(s => s.responsible).filter(Boolean)).size + '</div><div class="stat-foot">Com pelo menos um registro</div></div>';
+  document.getElementById('report-count').textContent = services.length + ' registros';
+  document.getElementById('report-table').innerHTML = services.length
+    ? '<table class="table"><thead><tr><th>Data</th><th>Tipo</th><th>Equipamento</th><th>Responsável</th><th>Especificações</th><th>Status</th><th>Anexos</th></tr></thead><tbody>' +
+      [...services].sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(s =>
+        '<tr><td>' + dateFmt(s.date) + '</td><td>' + escapeText(s.type) + '</td><td>' + escapeText(s.equipment) + '</td><td>' + escapeText(s.responsible) + '</td>' +
+        '<td style="min-width:230px">' + escapeText(s.details) + '</td><td>' + badge(s.status) + '</td>' +
+        '<td>' + ((s.files || []).length ? '<button class="btn soft" type="button" onclick="viewFiles(' + s.id + ')">📎 ' + s.files.length + '</button>' : '—') + '</td></tr>'
+      ).join('') + '</tbody></table>'
+    : '<div class="empty">Adicione ordens de serviço para montar o relatório.</div>';
+}
+
+// --- Selects da Ordem de Serviço ---
+function fillSelects() {
+  const es = document.getElementById('equipment-select');
+  const rs = document.getElementById('responsible-select');
+  const prevEq = es.value;
+  const prevResp = rs.value;
+  es.innerHTML = '<option value="">Selecione um equipamento</option>' +
+    equipment.map(e => '<option value="' + escapeText(e.name) + '">' + escapeText(e.name) + '</option>').join('') +
+    '<option value="__custom__">＋ Digitar outro equipamento…</option>';
+  rs.innerHTML = '<option value="">Selecione o responsável</option>' +
+    members.map(m => '<option value="' + escapeText(m.name) + '">' + escapeText(m.name) + '</option>').join('') +
+    '<option value="__custom__">＋ Digitar outro responsável…</option>';
+  if (prevEq) es.value = prevEq;
+  if (prevResp) rs.value = prevResp;
+}
+
+function toggleCustomEquipment() {
+  const sel = document.getElementById('equipment-select');
+  const custom = sel.value === '__custom__';
+  const input = document.getElementById('custom-equipment');
+  input.style.display = custom ? 'block' : 'none';
+  input.required = custom;
+  document.getElementById('equipment-value').value = custom ? input.value.trim() : sel.value;
+}
+
+function toggleCustomResponsible() {
+  const sel = document.getElementById('responsible-select');
+  const custom = sel.value === '__custom__';
+  const input = document.getElementById('custom-responsible');
+  input.style.display = custom ? 'block' : 'none';
+  input.required = custom;
+  document.getElementById('responsible-value').value = custom ? input.value.trim() : sel.value;
+}
+
+document.getElementById('custom-equipment').addEventListener('input', e => {
+  document.getElementById('equipment-value').value = e.target.value.trim();
+});
+document.getElementById('custom-responsible').addEventListener('input', e => {
+  document.getElementById('responsible-value').value = e.target.value.trim();
+});
+
+// --- Ordens de serviço ---
+let editingServiceId = null;
+let editingServiceFiles = [];
+
+function renderExistingFiles() {
+  const wrap = document.getElementById('existing-files-wrap');
+  wrap.innerHTML = editingServiceFiles.map((f, idx) =>
+    '<span class="attach-chip">📎 ' + escapeText(f.name) +
+    '<button type="button" title="Remover anexo" onclick="removeEditingFile(' + idx + ')">×</button></span>'
+  ).join('');
+}
+
+function removeEditingFile(idx) {
+  editingServiceFiles.splice(idx, 1);
+  renderExistingFiles();
+}
+
+function openModal(id) {
+  if (id && !requireAdmin(() => openModal(id))) return;
+  editingServiceId = id || null;
+  editingServiceFiles = [];
+  fillSelects();
+  const form = document.getElementById('service-form');
+  form.reset();
+  document.getElementById('custom-equipment').style.display = 'none';
+  document.getElementById('custom-equipment').required = false;
+  document.getElementById('custom-equipment').value = '';
+  document.getElementById('equipment-value').value = '';
+  document.getElementById('custom-responsible').style.display = 'none';
+  document.getElementById('custom-responsible').required = false;
+  document.getElementById('custom-responsible').value = '';
+  document.getElementById('responsible-value').value = '';
+  document.getElementById('modal-title').textContent = id ? 'Editar ordem de serviço' : 'Nova ordem de serviço';
+
+  if (id) {
+    const s = services.find(x => x.id === id);
+    if (!s) return;
+    ['type', 'status', 'date', 'nextDate', 'details'].forEach(k => { form.elements[k].value = s[k] || ''; });
+    const eqSel = document.getElementById('equipment-select');
+    if (equipment.some(e => e.name === s.equipment)) {
+      eqSel.value = s.equipment;
+      document.getElementById('equipment-value').value = s.equipment;
+    } else if (s.equipment) {
+      eqSel.value = '__custom__';
+      document.getElementById('custom-equipment').value = s.equipment;
+      toggleCustomEquipment();
+    }
+    const respSel = document.getElementById('responsible-select');
+    if (members.some(m => m.name === s.responsible)) {
+      respSel.value = s.responsible;
+      document.getElementById('responsible-value').value = s.responsible;
+    } else if (s.responsible) {
+      respSel.value = '__custom__';
+      document.getElementById('custom-responsible').value = s.responsible;
+      toggleCustomResponsible();
+    }
+    editingServiceFiles = [...(s.files || [])];
+  } else {
+    form.elements.date.value = iso(0);
+    if (!equipment.length) {
+      document.getElementById('equipment-select').value = '__custom__';
+      toggleCustomEquipment();
+    }
+    if (!members.length) {
+      document.getElementById('responsible-select').value = '__custom__';
+      toggleCustomResponsible();
+    }
+  }
+  renderExistingFiles();
+  document.getElementById('modal-bg').classList.add('show');
+}
+
+function closeModal() {
+  editingServiceId = null;
+  editingServiceFiles = [];
+  document.getElementById('modal-bg').classList.remove('show');
+}
+
+document.getElementById('service-form').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const form = ev.currentTarget;
+  const data = Object.fromEntries(new FormData(form).entries());
+  const eqSelVal = document.getElementById('equipment-select').value;
+  data.equipment = (eqSelVal === '__custom__' ? document.getElementById('custom-equipment').value : eqSelVal).trim();
+  const respSelVal = document.getElementById('responsible-select').value;
+  data.responsible = (respSelVal === '__custom__' ? document.getElementById('custom-responsible').value : respSelVal).trim();
+  if (!data.equipment) { toast('Selecione ou digite o equipamento.'); return; }
+  if (!data.responsible) { toast('Selecione ou digite o responsável.'); return; }
+
+  const files = Array.from(form.elements.files.files || []);
+  const attached = [...editingServiceFiles];
+  for (const file of files) {
+    if (file.size > 1500000) {
+      toast('Arquivo acima de 1,5 MB ignorado: ' + file.name);
+      continue;
+    }
+    attached.push({
+      name: file.name,
+      type: file.type,
+      data: await new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.readAsDataURL(file);
+      })
+    });
+  }
+
+  const prevServices = [...services];
+  if (editingServiceId) {
+    const i = services.findIndex(s => s.id === editingServiceId);
+    if (i >= 0) services[i] = { ...services[i], ...data, files: attached };
+  } else {
+    services.push({ id: Date.now(), ...data, files: attached });
+  }
+
+  if (!persist()) {
+    services = prevServices;
+    return;
+  }
+  const wasEditing = Boolean(editingServiceId);
+  closeModal();
+  renderAll();
+  toast(wasEditing ? 'Ordem de serviço atualizada.' : 'Ordem de serviço salva.');
+});
+
+function viewFiles(id) {
+  const s = services.find(x => x.id === id);
+  if (!s || !s.files?.length) { toast('Sem anexos.'); return; }
+  const win = window.open('', '_blank');
+  if (!win) { toast('Permita pop-ups para abrir os anexos.'); return; }
+  win.document.write(
+    '<title>Anexos · ' + escapeText(s.equipment) + '</title>' +
+    '<body style="font:14px sans-serif;padding:24px"><h2>Anexos · ' + escapeText(s.equipment) + '</h2>' +
+    s.files.map(f => '<p><a href="' + escapeText(f.data) + '" download="' + escapeText(f.name) + '">' + escapeText(f.name) + '</a></p>').join('') +
+    '</body>'
+  );
+}
+
+function deleteService(id) {
+  if (!requireAdmin(() => deleteService(id))) return;
+  openConfirm('Excluir ordem de serviço', 'Tem certeza que deseja excluir este registro de serviço?', 'Excluir', () => {
+    services = services.filter(s => s.id !== id);
+    if (persist()) {
+      renderAll();
+      toast('Registro excluído.');
+    }
+  });
+}
+
+// --- Equipamentos (modal HTML) ---
+let editingEquipmentIndex = null;
+
+function addEquipment() {
+  if (!requireAdmin(() => addEquipment())) return;
+  editingEquipmentIndex = null;
+  const form = document.getElementById('equipment-form');
+  form.reset();
+  form.elements.status.value = 'Operacional';
+  document.getElementById('equipment-modal-title').textContent = 'Novo equipamento';
+  document.getElementById('equipment-modal-bg').classList.add('show');
+  setTimeout(() => form.elements.name.focus(), 30);
+}
+
+function editEquipment(i) {
+  if (!requireAdmin(() => editEquipment(i))) return;
+  const e = equipment[i];
+  if (!e) return;
+  editingEquipmentIndex = i;
+  const form = document.getElementById('equipment-form');
+  form.elements.name.value = e.name || '';
+  form.elements.code.value = e.code || '';
+  form.elements.category.value = e.category || '';
+  form.elements.location.value = e.location || '';
+  form.elements.status.value = e.status || 'Operacional';
+  document.getElementById('equipment-modal-title').textContent = 'Editar equipamento';
+  document.getElementById('equipment-modal-bg').classList.add('show');
+  setTimeout(() => form.elements.name.focus(), 30);
+}
+
+function closeEquipmentModal() {
+  editingEquipmentIndex = null;
+  document.getElementById('equipment-modal-bg').classList.remove('show');
+}
+
+document.getElementById('equipment-form').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const form = ev.currentTarget;
+  const name = form.elements.name.value.trim();
+  if (!name) { toast('Informe o nome do equipamento.'); return; }
+  const entry = {
+    name,
+    code: form.elements.code.value.trim() || 'Sem código',
+    category: form.elements.category.value.trim() || 'Equipamento técnico',
+    location: form.elements.location.value.trim() || 'NUTEC',
+    status: form.elements.status.value || 'Operacional',
+    icon: '▣'
+  };
+  if (editingEquipmentIndex !== null) {
+    const old = equipment[editingEquipmentIndex].name;
+    equipment[editingEquipmentIndex] = { ...equipment[editingEquipmentIndex], ...entry };
+    if (old !== name) {
+      services.forEach(s => { if (s.equipment === old) s.equipment = name; });
+    }
+  } else {
+    equipment.push(entry);
+  }
+  if (persist()) {
+    const wasEditing = editingEquipmentIndex !== null;
+    closeEquipmentModal();
+    renderAll();
+    toast(wasEditing ? 'Equipamento atualizado.' : 'Equipamento adicionado.');
+  }
+});
+
+function removeEquipment(i) {
+  if (!requireAdmin(() => removeEquipment(i))) return;
+  const e = equipment[i];
+  if (!e) return;
+  if (services.some(s => s.equipment === e.name)) {
+    toast('Há serviços vinculados. Mantenha o equipamento ou edite os serviços antes.');
+    return;
+  }
+  openConfirm('Remover equipamento', 'Remover "' + e.name + '" da lista de equipamentos?', 'Remover', () => {
+    equipment.splice(i, 1);
+    if (persist()) {
+      renderAll();
+      toast('Equipamento removido.');
+    }
+  });
+}
+
+// --- Equipe (modal HTML) ---
+let editingMemberIndex = null;
+
+function addMember() {
+  if (!requireAdmin(() => addMember())) return;
+  editingMemberIndex = null;
+  const form = document.getElementById('member-form');
+  form.reset();
+  document.getElementById('member-modal-title').textContent = 'Adicionar integrante';
+  document.getElementById('member-modal-bg').classList.add('show');
+  setTimeout(() => form.elements.name.focus(), 30);
+}
+
+function editMember(i) {
+  if (!requireAdmin(() => editMember(i))) return;
+  const m = members[i];
+  if (!m) return;
+  editingMemberIndex = i;
+  const form = document.getElementById('member-form');
+  form.elements.name.value = m.name || '';
+  form.elements.role.value = m.role || '';
+  document.getElementById('member-modal-title').textContent = 'Editar integrante';
+  document.getElementById('member-modal-bg').classList.add('show');
+  setTimeout(() => form.elements.name.focus(), 30);
+}
+
+function closeMemberModal() {
+  editingMemberIndex = null;
+  document.getElementById('member-modal-bg').classList.remove('show');
+}
+
+document.getElementById('member-form').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const form = ev.currentTarget;
+  const name = form.elements.name.value.trim();
+  if (!name) { toast('Informe o nome do integrante.'); return; }
+  const role = form.elements.role.value.trim() || 'Equipe NUTEC';
+  if (editingMemberIndex !== null) {
+    const old = members[editingMemberIndex].name;
+    members[editingMemberIndex] = { name, role };
+    if (old !== name) {
+      services.forEach(s => { if (s.responsible === old) s.responsible = name; });
+    }
+  } else {
+    members.push({ name, role });
+  }
+  if (persist()) {
+    const wasEditing = editingMemberIndex !== null;
+    closeMemberModal();
+    renderAll();
+    toast(wasEditing ? 'Integrante atualizado.' : 'Integrante adicionado.');
+  }
+});
+
+function removeMember(i) {
+  if (!requireAdmin(() => removeMember(i))) return;
+  const m = members[i];
+  if (!m) return;
+  if (services.some(s => s.responsible === m.name)) {
+    toast('Este integrante possui serviços registrados. Edite o nome ou mantenha no histórico.');
+    return;
+  }
+  openConfirm('Remover integrante', 'Remover "' + m.name + '" da equipe?', 'Remover', () => {
+    members.splice(i, 1);
+    if (persist()) {
+      renderAll();
+      toast('Integrante removido.');
+    }
+  });
+}
+
+// --- Exportação CSV ---
+function downloadCSV() {
+  const rows = [
+    ['Data', 'Tipo', 'Status', 'Equipamento', 'Responsável', 'Especificações', 'Próxima revisão', 'Anexos'],
+    ...services.map(s => [s.date, s.type, s.status, s.equipment, s.responsible, s.details, s.nextDate, (s.files || []).map(f => f.name).join('; ')])
+  ];
+  const csv = '\ufeff' + rows.map(r => r.map(x => '"' + String(x || '').replaceAll('"', '""') + '"').join(';')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'relatorio-nutec.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+applyTheme();
+updateAdminUI();
 </script><script type="module" src="./auth.js"></script></body></html>
 
