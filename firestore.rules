@@ -1,0 +1,27 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Etapa 1: exige usuário autenticado via Firebase Auth (login Google).
+    // Na Etapa 2, estas regras serão refinadas para separar Administrador e Estagiários por e-mail.
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    match /services/{serviceId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /equipment/{equipmentId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /members/{memberId} {
+      allow read, write: if isSignedIn();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

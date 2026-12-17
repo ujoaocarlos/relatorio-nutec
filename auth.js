@@ -2,6 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebas
 import {
   browserLocalPersistence,
   getAuth,
+  getRedirectResult,
   GoogleAuthProvider,
   onAuthStateChanged,
   setPersistence,
@@ -10,6 +11,7 @@ import {
   signOut
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { firebaseConfig, firebaseConfigReady } from "./firebase-config.js";
+import { createCloudStore } from "./db.js";
 
 const gate = document.getElementById("auth-gate");
 const loginButton = document.getElementById("google-login");
@@ -29,7 +31,7 @@ function messageFor(error) {
     "auth/popup-closed-by-user": "A janela de login foi fechada antes da conclusão.",
     "auth/network-request-failed": "Falha de conexão. Verifique a internet e tente novamente."
   };
-  return messages[error.code] || "Não foi possível entrar. Tente novamente.";
+  return messages[error?.code] || "Não foi possível entrar. Tente novamente.";
 }
 
 if (!firebaseConfigReady) {
@@ -39,10 +41,22 @@ if (!firebaseConfigReady) {
   try {
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
+    const cloudStore = createCloudStore(app);
+    window.nutecCloud = cloudStore;
+    window.dispatchEvent(new CustomEvent("nutec:cloud-ready", { detail: cloudStore }));
+
     const provider = new GoogleAuthProvider();
     auth.languageCode = "pt-BR";
     provider.setCustomParameters({ prompt: "select_account" });
     await setPersistence(auth, browserLocalPersistence);
+
+    getRedirectResult(auth).catch(error => {
+      if (error) {
+        console.error("Falha no retorno do login Google:", error);
+        showStatus(messageFor(error));
+        loginButton.disabled = false;
+      }
+    });
 
     loginButton.disabled = false;
     loginButton.addEventListener("click", async () => {
@@ -62,6 +76,7 @@ if (!firebaseConfigReady) {
 
     logoutButton.addEventListener("click", async () => {
       try {
+        cloudStore.stop();
         await signOut(auth);
       } catch {
         showStatus("Não foi possível encerrar a sessão. Tente novamente.");
@@ -82,10 +97,13 @@ if (!firebaseConfigReady) {
       if (user) {
         userLabel.textContent = user.displayName || user.email || "Conta Google";
         showStatus("");
+        cloudStore.start(window.nutecAuthUser);
       } else {
+        cloudStore.stop();
         loginButton.disabled = false;
         showStatus("Entre com a conta Google autorizada para continuar.");
       }
+      window.dispatchEvent(new CustomEvent("nutec:auth-changed", { detail: window.nutecAuthUser }));
     });
   } catch (error) {
     console.error("Falha ao iniciar o Firebase Authentication.", error);

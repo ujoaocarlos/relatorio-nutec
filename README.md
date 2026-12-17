@@ -1,30 +1,29 @@
 # Sistema de relatórios do NUTEC
 
-Protótipo web para registrar revisões, manutenções e ajustes do setor.
-
-## Acesso com Google
-
-O login usa Firebase Authentication com o provedor Google. Para ativá-lo:
-
-1. Crie um projeto Firebase e registre um app Web.
-2. No Firebase Console, ative **Authentication → Sign-in method → Google**.
-3. Em **Authentication → Settings → Authorized domains**, inclua o domínio HTTPS em que o site será publicado.
-4. Copie apiKey, authDomain, projectId e appId do app Web para firebase-config.js, substituindo os valores PREENCHER_....
-5. Publique o site em HTTPS. Abrir index.html como arquivo local não é suficiente para o fluxo OAuth.
-
-O objeto firebaseConfig contém identificadores do projeto, não uma chave de conta de serviço. Nunca coloque neste repositório credenciais privadas de conta de serviço.
+Sistema web para organização de tarefas, manutenções tecnológicas e geração de relatórios da equipe do NUTEC.
 
 ## O que já está disponível
 
-- Painel com indicadores e resumo da equipe
-- Ordens de serviço com responsável, equipamento, datas, especificações e anexos
-- Cadastro de equipamentos e integrantes
+- Identidade visual alinhada à logo do NUTEC (modo claro e modo escuro)
+- Login com conta Google via Firebase Authentication
+- **Banco de dados compartilhado em tempo real via Cloud Firestore** (`services`, `equipment` e `members`)
+- Painel com indicadores, atividades recentes, próximas revisões e resumo da equipe
+- Ordens de serviço com responsável, equipamento, datas, especificações e anexos (fotos otimizadas automaticamente)
+- Cadastro de equipamentos e integrantes (com e-mail Google opcional)
 - Relatórios com exportação CSV e impressão
-- Tema claro e escuro
-- Tela de login com Google preparada para configuração do Firebase
 
-## Estado atual
+## Configuração do Firebase (Auth + Firestore)
 
-O login Google ainda depende da criação e configuração do projeto Firebase. Depois do login, os registros continuam salvos apenas no navegador; eles ainda não são compartilhados entre a equipe. O PIN administrativo existente também não substitui autorização real.
+O app Web do projeto `relatorio-nutec` já está configurado em `firebase-config.js`. Para deixar tudo funcionando na nuvem:
 
-Antes de usar dados reais do NUTEC, a próxima etapa deve restringir quais contas podem entrar, implementar perfis com regras verificadas no servidor e migrar os registros e anexos para armazenamento compartilhado.
+1. **Authentication**:
+   - Ative **Authentication → Sign-in method → Google**.
+   - Em **Authentication → Settings → Authorized domains**, garanta que o domínio publicado (ex.: `ujoaocarlos.github.io`) esteja autorizado.
+2. **Cloud Firestore**:
+   - No Firebase Console, abra **Build → Firestore Database** e clique em **Create database** (modo produção, região `southamerica-east1` recomendada).
+   - Na aba **Rules** do Firestore, cole o conteúdo de `firestore.rules` e clique em **Publish**.
+
+## Próximas etapas planejadas
+
+- **Etapa 2**: Controle real de acesso por perfil (Administrador vs. Estagiários) validado nas regras do Firestore, bloqueando contas Google de fora da equipe.
+- **Etapa 3**: Filtros avançados nos relatórios (período, responsável, tipo e status), tipos de tarefa voltados à manutenção tecnológica e layout de impressão oficial do setor.

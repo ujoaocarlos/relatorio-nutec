@@ -6,7 +6,7 @@
 <link rel="icon" type="image/jpeg" href="./assets/logo-nutec.jpg">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{--ink:#0a1d37;--muted:#5b718f;--line:#dce6f4;--bg:#f2f6fc;--nav:#07172e;--teal:#126fd6;--brand-hover:#0d5bb3;--accent:#40b6ff;--light:#e4f3ff;--amber:#f2b544;--red:#d96a61;--blue:#1b6fd8;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:flex}.sidebar{width:240px;background:linear-gradient(180deg,#0a2040 0%,#051124 100%);border-right:1px solid #132c52;color:#e8f1fb;padding:26px 16px;display:flex;flex-direction:column;flex-shrink:0}.brand{display:flex;align-items:center;gap:12px;padding:0 8px 30px}.brand-logo{width:44px;height:44px;border-radius:12px;object-fit:cover;flex-shrink:0;border:1px solid rgba(64,182,255,.38);box-shadow:0 4px 14px rgba(0,0,0,.35)}.brand-mark{width:37px;height:37px;border-radius:12px;background:var(--teal);display:grid;place-items:center;color:white;font:800 17px Manrope}.brand strong{font:700 17px Manrope;letter-spacing:.04em}.brand small{display:block;color:#8fb4d9;font-size:11px;margin-top:2px}.nav-label{padding:15px 12px 8px;color:#6d90b8;font-size:10px;text-transform:uppercase;letter-spacing:.12em}.nav-btn{border:0;background:none;color:#b7cde6;padding:11px 13px;border-radius:9px;text-align:left;display:flex;align-items:center;gap:12px;width:100%;font-size:13px;margin:2px 0;transition:background .15s,color .15s}.nav-btn:hover,.nav-btn.active{background:#112d57;color:white}.nav-btn.active{box-shadow:inset 3px 0 var(--accent)}.nav-icon{width:18px;text-align:center;font-size:16px}.side-bottom{margin-top:auto;border-top:1px solid #163259;padding:17px 9px 0;color:#8da9c9;font-size:11px;line-height:1.6}.online{display:inline-block;width:7px;height:7px;background:var(--accent);box-shadow:0 0 8px rgba(64,182,255,.7);border-radius:99px;margin-right:7px}.main{flex:1;min-width:0}.topbar{height:74px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 36px}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--ink);font-weight:600}.top-right{display:flex;align-items:center;gap:17px}.today{font-size:12px;color:var(--muted)}.avatar{width:34px;height:34px;border-radius:50%;background:var(--light);color:var(--teal);display:grid;place-items:center;font-size:12px;font-weight:700}.content{max-width:1320px;margin:auto;padding:32px 36px 52px}.page{display:none}.page.active{display:block}.heading{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px}.eyebrow{color:var(--teal);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;margin-bottom:8px}.heading h1{font:700 26px Manrope;margin:0;letter-spacing:-.04em}.heading p{color:var(--muted);font-size:13px;margin:8px 0 0}.btn{border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);padding:10px 14px;font-weight:600;font-size:12px;display:inline-flex;align-items:center;gap:8px;transition:background .15s,border-color .15s}.btn:hover{border-color:#9dc2e6}.btn.primary{background:var(--teal);color:white;border-color:var(--teal)}.btn.primary:hover{background:var(--brand-hover);border-color:var(--brand-hover)}.btn.soft{background:var(--light);color:#0e5bb5;border-color:transparent}.btn.soft:hover{background:#d4ebff}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}.stat{background:white;border:1px solid var(--line);border-radius:12px;padding:17px 18px;position:relative;overflow:hidden}.stat:after{content:'';position:absolute;right:-14px;top:-24px;width:73px;height:73px;border-radius:50%;background:var(--light);opacity:.75}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;position:relative;z-index:1}.stat-ico{font-size:17px;color:var(--teal)}.stat-value{font:700 29px Manrope;letter-spacing:-.05em;margin-top:14px}.stat-foot{font-size:10px;color:var(--muted);margin-top:5px}.stat-foot em{font-style:normal;color:var(--teal);font-weight:600}.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}.card{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}.card-head{padding:17px 19px;border-bottom:1px solid #e6eef8;display:flex;align-items:center;justify-content:space-between}.card-head h2{font:700 14px Manrope;margin:0}.card-head small{color:var(--muted);font-size:11px}.card-body{padding:17px 19px}.table{width:100%;border-collapse:collapse;text-align:left}.table th{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#6c83a0;font-weight:600;padding:0 10px 11px}.table td{font-size:11px;padding:12px 10px;border-top:1px solid #eaf0f8;vertical-align:middle}.asset{font-weight:600;font-size:11px}.sub{display:block;color:var(--muted);font-size:10px;margin-top:3px}.pill{display:inline-flex;border-radius:20px;padding:5px 8px;font-size:9px;font-weight:700;white-space:nowrap}.pill.ok{color:#0f7a5a;background:#e3f7ef}.pill.wait{color:#a46b10;background:#fff4db}.pill.plan{color:#0e5bb5;background:#e4f2ff}.pill.closed{color:#5c708f;background:#eaf0f8}.pill.urgent{color:#b75049;background:#fcebea}.feed{display:flex;flex-direction:column;gap:0}.feed-item{display:grid;grid-template-columns:34px 1fr auto;gap:10px;padding:13px 0;border-bottom:1px solid #eaf0f8;align-items:start}.feed-item:last-child{border-bottom:0}.feed-ico{width:32px;height:32px;border-radius:9px;background:#e8f4ff;display:grid;place-items:center;color:var(--teal)}.feed-title{font-size:11px;font-weight:600}.feed-desc{font-size:10px;color:var(--muted);margin-top:4px}.feed-time{font-size:9px;color:#738aa8}.team-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eaf0f8}.team-row:last-child{border-bottom:0}.member{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;background:#e4f1ff;color:#1158ad}.member.green{background:#e2f5f0;color:#147560}.member.gold{background:#fff2dc;color:#9b6c1d}.member.red{background:#faeae8;color:#ae5953}.team-info{flex:1}.team-info b{font-size:11px}.team-info span{display:block;font-size:10px;color:var(--muted);margin-top:2px}.count{font-size:11px;font-weight:700}.bar{height:4px;background:#e6eef8;border-radius:5px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--accent));border-radius:5px}.lower{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.filterbar{display:flex;gap:8px;margin-bottom:13px;flex-wrap:wrap}.field{border:1px solid var(--line);border-radius:7px;padding:9px 10px;font-size:11px;background:white;color:var(--ink)}.field.search{min-width:220px}.table-wrap{overflow:auto}.empty{text-align:center;padding:36px 15px;color:var(--muted);font-size:12px}.equipment-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.equip-card{border:1px solid var(--line);border-radius:10px;padding:16px}.equip-top{display:flex;justify-content:space-between}.equip-icon{width:35px;height:35px;border-radius:10px;background:#e8f4ff;color:var(--teal);display:grid;place-items:center}.equip-card h3{font:700 13px Manrope;margin:14px 0 4px}.equip-card p{font-size:10px;color:var(--muted);margin:0}.equip-meta{border-top:1px solid #e6eef8;margin-top:13px;padding-top:11px;font-size:10px;color:var(--muted);display:flex;justify-content:space-between}.modal-bg{position:fixed;inset:0;background:rgba(5,17,36,.56);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}.modal-bg.show{display:flex}.modal{width:min(660px,100%);max-height:90vh;overflow:auto;background:white;border-radius:14px;box-shadow:0 24px 80px rgba(5,17,36,.32)}.modal-head{padding:20px 23px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-head h2{margin:0;font:700 18px Manrope}.x{border:0;background:none;font-size:22px;color:var(--muted)}.form{padding:20px 23px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.control{display:flex;flex-direction:column;gap:6px}.control.full{grid-column:1/-1}.control label{font-size:10px;font-weight:700;color:#4f6685}.control input,.control select,.control textarea{border:1px solid var(--line);border-radius:7px;padding:10px 11px;font-size:12px;background:white;color:var(--ink);outline:none}.control input:focus,.control textarea:focus,.control select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(64,182,255,.18)}.control textarea{min-height:82px;resize:vertical}.help{font-size:9px;color:var(--muted)}.modal-actions{display:flex;justify-content:flex-end;gap:9px;padding-top:18px;margin-top:18px;border-top:1px solid var(--line)}.toast{position:fixed;right:22px;bottom:20px;background:#0a264b;border:1px solid rgba(64,182,255,.35);color:white;padding:12px 17px;border-radius:8px;font-size:12px;box-shadow:0 8px 24px rgba(5,17,36,.35);display:none;z-index:30}.toast.show{display:block}.tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.mini-tag{background:#ecf3fb;border-radius:5px;padding:5px 7px;font-size:9px;color:#466387}.report-actions{display:flex;gap:8px}@media(max-width:950px){.sidebar{width:205px}.content{padding:25px 22px}.topbar{padding:0 22px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.lower{grid-template-columns:1fr}.equipment-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){.sidebar{width:61px;padding:20px 7px}.brand{padding:0 3px 25px;justify-content:center}.brand-logo{width:40px;height:40px;border-radius:10px}.brand strong,.brand small,.nav-label,.nav-btn span:not(.nav-icon),.side-bottom{display:none}.nav-btn{justify-content:center;padding:12px 4px}.brand-mark{width:39px}.topbar{height:60px;padding:0 14px}.content{padding:23px 14px}.heading h1{font-size:22px}.heading{gap:10px}.heading .btn{font-size:10px;padding:9px}.stats{gap:9px}.stat{padding:14px}.stat-value{font-size:24px}.equipment-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.control.full{grid-column:auto}.today{display:none}.card-body{padding:14px 11px}.table th,.table td{padding-left:7px;padding-right:7px}}
+:root{--ink:#0a1d37;--muted:#5b718f;--line:#dce6f4;--bg:#f2f6fc;--nav:#07172e;--teal:#126fd6;--brand-hover:#0d5bb3;--accent:#40b6ff;--light:#e4f3ff;--amber:#f2b544;--red:#d96a61;--blue:#1b6fd8;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:flex}.sidebar{width:240px;background:linear-gradient(180deg,#0a2040 0%,#051124 100%);border-right:1px solid #132c52;color:#e8f1fb;padding:26px 16px;display:flex;flex-direction:column;flex-shrink:0}.brand{display:flex;align-items:center;gap:12px;padding:0 8px 30px}.brand-logo{width:44px;height:44px;border-radius:12px;object-fit:cover;flex-shrink:0;border:1px solid rgba(64,182,255,.38);box-shadow:0 4px 14px rgba(0,0,0,.35)}.brand-mark{width:37px;height:37px;border-radius:12px;background:var(--teal);display:grid;place-items:center;color:white;font:800 17px Manrope}.brand strong{font:700 17px Manrope;letter-spacing:.04em}.brand small{display:block;color:#8fb4d9;font-size:11px;margin-top:2px}.nav-label{padding:15px 12px 8px;color:#6d90b8;font-size:10px;text-transform:uppercase;letter-spacing:.12em}.nav-btn{border:0;background:none;color:#b7cde6;padding:11px 13px;border-radius:9px;text-align:left;display:flex;align-items:center;gap:12px;width:100%;font-size:13px;margin:2px 0;transition:background .15s,color .15s}.nav-btn:hover,.nav-btn.active{background:#112d57;color:white}.nav-btn.active{box-shadow:inset 3px 0 var(--accent)}.nav-icon{width:18px;text-align:center;font-size:16px}.side-bottom{margin-top:auto;border-top:1px solid #163259;padding:17px 9px 0;color:#8da9c9;font-size:11px;line-height:1.6}.online{display:inline-block;width:7px;height:7px;background:var(--accent);box-shadow:0 0 8px rgba(64,182,255,.7);border-radius:99px;margin-right:7px}.online.connecting{background:#f2b544;box-shadow:0 0 8px rgba(242,181,68,.7)}.online.error{background:#d96a61;box-shadow:0 0 8px rgba(217,106,97,.7)}.main{flex:1;min-width:0}.topbar{height:74px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 36px}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--ink);font-weight:600}.top-right{display:flex;align-items:center;gap:17px}.today{font-size:12px;color:var(--muted)}.avatar{width:34px;height:34px;border-radius:50%;background:var(--light);color:var(--teal);display:grid;place-items:center;font-size:12px;font-weight:700}.content{max-width:1320px;margin:auto;padding:32px 36px 52px}.page{display:none}.page.active{display:block}.heading{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px}.eyebrow{color:var(--teal);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;margin-bottom:8px}.heading h1{font:700 26px Manrope;margin:0;letter-spacing:-.04em}.heading p{color:var(--muted);font-size:13px;margin:8px 0 0}.btn{border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);padding:10px 14px;font-weight:600;font-size:12px;display:inline-flex;align-items:center;gap:8px;transition:background .15s,border-color .15s}.btn:hover{border-color:#9dc2e6}.btn:disabled{opacity:.6;cursor:not-allowed}.btn.primary{background:var(--teal);color:white;border-color:var(--teal)}.btn.primary:hover{background:var(--brand-hover);border-color:var(--brand-hover)}.btn.soft{background:var(--light);color:#0e5bb5;border-color:transparent}.btn.soft:hover{background:#d4ebff}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}.stat{background:white;border:1px solid var(--line);border-radius:12px;padding:17px 18px;position:relative;overflow:hidden}.stat:after{content:'';position:absolute;right:-14px;top:-24px;width:73px;height:73px;border-radius:50%;background:var(--light);opacity:.75}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;position:relative;z-index:1}.stat-ico{font-size:17px;color:var(--teal)}.stat-value{font:700 29px Manrope;letter-spacing:-.05em;margin-top:14px}.stat-foot{font-size:10px;color:var(--muted);margin-top:5px}.stat-foot em{font-style:normal;color:var(--teal);font-weight:600}.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}.card{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}.card-head{padding:17px 19px;border-bottom:1px solid #e6eef8;display:flex;align-items:center;justify-content:space-between}.card-head h2{font:700 14px Manrope;margin:0}.card-head small{color:var(--muted);font-size:11px}.card-body{padding:17px 19px}.table{width:100%;border-collapse:collapse;text-align:left}.table th{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#6c83a0;font-weight:600;padding:0 10px 11px}.table td{font-size:11px;padding:12px 10px;border-top:1px solid #eaf0f8;vertical-align:middle}.asset{font-weight:600;font-size:11px}.sub{display:block;color:var(--muted);font-size:10px;margin-top:3px}.pill{display:inline-flex;border-radius:20px;padding:5px 8px;font-size:9px;font-weight:700;white-space:nowrap}.pill.ok{color:#0f7a5a;background:#e3f7ef}.pill.wait{color:#a46b10;background:#fff4db}.pill.plan{color:#0e5bb5;background:#e4f2ff}.pill.closed{color:#5c708f;background:#eaf0f8}.pill.urgent{color:#b75049;background:#fcebea}.feed{display:flex;flex-direction:column;gap:0}.feed-item{display:grid;grid-template-columns:34px 1fr auto;gap:10px;padding:13px 0;border-bottom:1px solid #eaf0f8;align-items:start}.feed-item:last-child{border-bottom:0}.feed-ico{width:32px;height:32px;border-radius:9px;background:#e8f4ff;display:grid;place-items:center;color:var(--teal)}.feed-title{font-size:11px;font-weight:600}.feed-desc{font-size:10px;color:var(--muted);margin-top:4px}.feed-time{font-size:9px;color:#738aa8}.team-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eaf0f8;flex-wrap:wrap}.team-row:last-child{border-bottom:0}.member{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;background:#e4f1ff;color:#1158ad}.member.green{background:#e2f5f0;color:#147560}.member.gold{background:#fff2dc;color:#9b6c1d}.member.red{background:#faeae8;color:#ae5953}.team-info{flex:1;min-width:140px}.team-info b{font-size:11px}.team-info span{display:block;font-size:10px;color:var(--muted);margin-top:2px}.count{font-size:11px;font-weight:700}.bar{height:4px;background:#e6eef8;border-radius:5px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--accent));border-radius:5px}.lower{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.filterbar{display:flex;gap:8px;margin-bottom:13px;flex-wrap:wrap}.field{border:1px solid var(--line);border-radius:7px;padding:9px 10px;font-size:11px;background:white;color:var(--ink)}.field.search{min-width:220px}.table-wrap{overflow:auto}.empty{text-align:center;padding:36px 15px;color:var(--muted);font-size:12px}.equipment-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.equip-card{border:1px solid var(--line);border-radius:10px;padding:16px}.equip-top{display:flex;justify-content:space-between}.equip-icon{width:35px;height:35px;border-radius:10px;background:#e8f4ff;color:var(--teal);display:grid;place-items:center}.equip-card h3{font:700 13px Manrope;margin:14px 0 4px}.equip-card p{font-size:10px;color:var(--muted);margin:0}.equip-meta{border-top:1px solid #e6eef8;margin-top:13px;padding-top:11px;font-size:10px;color:var(--muted);display:flex;justify-content:space-between}.modal-bg{position:fixed;inset:0;background:rgba(5,17,36,.56);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}.modal-bg.show{display:flex}.modal{width:min(660px,100%);max-height:90vh;overflow:auto;background:white;border-radius:14px;box-shadow:0 24px 80px rgba(5,17,36,.32)}.modal-head{padding:20px 23px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-head h2{margin:0;font:700 18px Manrope}.x{border:0;background:none;font-size:22px;color:var(--muted)}.form{padding:20px 23px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.control{display:flex;flex-direction:column;gap:6px}.control.full{grid-column:1/-1}.control label{font-size:10px;font-weight:700;color:#4f6685}.control input,.control select,.control textarea{border:1px solid var(--line);border-radius:7px;padding:10px 11px;font-size:12px;background:white;color:var(--ink);outline:none}.control input:focus,.control textarea:focus,.control select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(64,182,255,.18)}.control textarea{min-height:82px;resize:vertical}.help{font-size:9px;color:var(--muted)}.modal-actions{display:flex;justify-content:flex-end;gap:9px;padding-top:18px;margin-top:18px;border-top:1px solid var(--line)}.modal-actions.split{justify-content:space-between;align-items:center;flex-wrap:wrap}.toast{position:fixed;right:22px;bottom:20px;background:#0a264b;border:1px solid rgba(64,182,255,.35);color:white;padding:12px 17px;border-radius:8px;font-size:12px;box-shadow:0 8px 24px rgba(5,17,36,.35);display:none;z-index:30}.toast.show{display:block}.tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}.mini-tag{background:#ecf3fb;border-radius:5px;padding:5px 7px;font-size:9px;color:#466387}.report-actions{display:flex;gap:8px}@media(max-width:950px){.sidebar{width:205px}.content{padding:25px 22px}.topbar{padding:0 22px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.lower{grid-template-columns:1fr}.equipment-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){.sidebar{width:61px;padding:20px 7px}.brand{padding:0 3px 25px;justify-content:center}.brand-logo{width:40px;height:40px;border-radius:10px}.brand strong,.brand small,.nav-label,.nav-btn span:not(.nav-icon),.side-bottom{display:none}.nav-btn{justify-content:center;padding:12px 4px}.brand-mark{width:39px}.topbar{height:60px;padding:0 14px}.content{padding:23px 14px}.heading h1{font-size:22px}.heading{gap:10px}.heading .btn{font-size:10px;padding:9px}.stats{gap:9px}.stat{padding:14px}.stat-value{font-size:24px}.equipment-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.control.full{grid-column:auto}.today{display:none}.card-body{padding:14px 11px}.table th,.table td{padding-left:7px;padding-right:7px}}
 
 body.dark{--ink:#e8f1fb;--muted:#96aec9;--line:#1b345c;--bg:#050e1c;--teal:#40b6ff;--brand-hover:#238cf5;--accent:#40b6ff;--light:#0f2a4f;color:var(--ink);color-scheme:dark}
 body.dark .topbar,body.dark .card,body.dark .stat,body.dark .equip-card,body.dark .modal{background:#0a1b36;color:var(--ink);border-color:var(--line)}
@@ -39,9 +39,7 @@ body.dark .x{color:#8da8c7}
 body.dark .empty{color:#8da8c7}
 @media print{body.dark{--ink:#0a1d37;--muted:#5b718f;--line:#dce6f4;--bg:#fff;color:#0a1d37}body.dark .card,body.dark .stat,body.dark .topbar{background:#fff;color:#0a1d37}}
 
-
 @media(max-width:650px){#theme-button,#admin-button{font-size:0;width:36px;height:36px;justify-content:center;padding:0;flex-shrink:0}#theme-button::before{content:"☾";font-size:17px}body.dark #theme-button::before{content:"☼"}#admin-button::before{content:"🔒";font-size:14px}#admin-button.soft::before{content:"🔓"}}
-
 
 .auth-gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at top,#e3f1ff 0%,var(--bg) 58%)}
 .auth-gate[hidden]{display:none}
@@ -62,23 +60,29 @@ body.dark .auth-card{background:#0a1b36;color:var(--ink);border-color:var(--line
 body.dark .auth-logo{box-shadow:0 12px 36px rgba(64,182,255,.18)}
 body.dark .auth-note{border-color:#172e54}
 @media(max-width:650px){.auth-card{padding:27px 21px}.auth-user-label{display:none}}
+
 .btn.danger{color:#b75049;border-color:#efc8c5;background:#fff5f4}
 .btn.danger:hover{background:#fce8e6;border-color:#e5a9a4}
 body.dark .btn.danger{background:#3a1d22;border-color:#69343d;color:#f5aba5}
 body.dark .btn.danger:hover{background:#4b242b}
 .row-actions{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
-.team-row{flex-wrap:wrap}
-.modal-actions.split{justify-content:space-between;align-items:center;flex-wrap:wrap}
 .attach-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .attach-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:6px;background:var(--light);color:var(--ink);font-size:11px}
 .attach-chip button{border:0;background:none;color:var(--muted);padding:0 2px;font-weight:700;font-size:13px;line-height:1}
-
+.cloud-banner{display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;border-radius:10px;margin-bottom:18px;font-size:12px;line-height:1.45;border:1px solid var(--line);background:#fff}
+.cloud-banner.show{display:flex}
+.cloud-banner.warn{background:#fff8eb;border-color:#f3d28e;color:#7a4e09}
+.cloud-banner.info{background:var(--light);border-color:#b8dcff;color:#0a3b78}
+body.dark .cloud-banner.warn{background:#2d2414;border-color:#664d1d;color:#f5d284}
+body.dark .cloud-banner.info{background:#0f2a4f;border-color:#224b85;color:#bce2ff}
 </style></head>
-<body><div class="app"><aside class="sidebar"><div class="brand"><img class="brand-logo" src="./assets/logo-nutec.jpg" alt="Logo NUTEC"><div><strong>NUTEC</strong><small>Gestão técnica</small></div></div><div class="nav-label">Workspace</div><button class="nav-btn active" data-page="inicio"><span class="nav-icon">◫</span><span>Visão geral</span></button><button class="nav-btn" data-page="servicos"><span class="nav-icon">◷</span><span>Ordens de serviço</span></button><button class="nav-btn" data-page="equipamentos"><span class="nav-icon">▣</span><span>Equipamentos</span></button><button class="nav-btn" data-page="relatorios"><span class="nav-icon">▤</span><span>Relatórios</span></button><div class="nav-label">Organização</div><button class="nav-btn" data-page="equipe"><span class="nav-icon">♧</span><span>Equipe</span></button><div class="side-bottom"><span class="online"></span>Dados salvos neste navegador<br>Protótipo local · NUTEC</div></aside><main class="main"><header class="topbar"><div class="crumb">NUTEC <span style="padding:0 8px;color:#b7c2cc">/</span><b id="crumb">Visão geral</b></div><div class="top-right"><span class="today" id="today"></span><span class="auth-user-label" id="auth-user-label" hidden></span><button class="btn" id="logout-button" type="button" hidden>Sair</button><button class="btn" id="theme-button" onclick="toggleTheme()">☾ Modo escuro</button><button class="btn" id="admin-button" onclick="openAdmin()">🔒 Acesso administrador</button></div></header><div class="content">
+<body><div class="app"><aside class="sidebar"><div class="brand"><img class="brand-logo" src="./assets/logo-nutec.jpg" alt="Logo NUTEC"><div><strong>NUTEC</strong><small>Gestão técnica</small></div></div><div class="nav-label">Workspace</div><button class="nav-btn active" data-page="inicio"><span class="nav-icon">◫</span><span>Visão geral</span></button><button class="nav-btn" data-page="servicos"><span class="nav-icon">◷</span><span>Ordens de serviço</span></button><button class="nav-btn" data-page="equipamentos"><span class="nav-icon">▣</span><span>Equipamentos</span></button><button class="nav-btn" data-page="relatorios"><span class="nav-icon">▤</span><span>Relatórios</span></button><div class="nav-label">Organização</div><button class="nav-btn" data-page="equipe"><span class="nav-icon">♧</span><span>Equipe</span></button><div class="side-bottom"><span class="online connecting" id="sync-dot"></span><span id="sync-label">Conectando à nuvem…</span><br><span id="sync-sub">Banco compartilhado · NUTEC</span></div></aside><main class="main"><header class="topbar"><div class="crumb">NUTEC <span style="padding:0 8px;color:#b7c2cc">/</span><b id="crumb">Visão geral</b></div><div class="top-right"><span class="today" id="today"></span><span class="auth-user-label" id="auth-user-label" hidden></span><button class="btn" id="logout-button" type="button" hidden>Sair</button><button class="btn" id="theme-button" onclick="toggleTheme()">☾ Modo escuro</button><button class="btn" id="admin-button" onclick="openAdmin()">🔓 Edição liberada</button></div></header><div class="content">
+<div class="cloud-banner warn" id="cloud-banner" role="alert"><span id="cloud-banner-text"></span></div>
+<div class="cloud-banner info" id="migrate-banner"><span>Encontramos registros salvos neste navegador. Deseja enviá-los para o banco compartilhado na nuvem?</span><div class="row-actions"><button class="btn" type="button" onclick="dismissLocalMigration()">Ignorar</button><button class="btn primary" type="button" id="migrate-btn" onclick="migrateLocalToCloud()">Enviar para a nuvem</button></div></div>
 <section id="page-inicio" class="page active"><div class="heading"><div><div class="eyebrow">Painel de controle</div><h1>Visão geral</h1><p>Acompanhe as atividades e a rotina da equipe do NUTEC.</p></div><button class="btn primary" onclick="openModal()">＋ Nova ordem de serviço</button></div><div class="stats" id="stats"></div><div class="grid"><div class="card"><div class="card-head"><h2>Atividade recente</h2><button class="btn soft" onclick="showPage('servicos')">Ver todas →</button></div><div class="card-body"><div id="recent"></div></div></div><div class="card"><div class="card-head"><h2>Resumo da equipe</h2><small>serviços neste mês</small></div><div class="card-body" id="team-summary"></div></div></div><div class="lower"><div class="card"><div class="card-head"><h2>Próximas revisões</h2><small>por data prevista</small></div><div class="card-body" id="upcoming"></div></div><div class="card"><div class="card-head"><h2>Equipamentos</h2><button class="btn soft" onclick="showPage('equipamentos')">Abrir lista →</button></div><div class="card-body" id="equip-summary"></div></div></div></section>
 <section id="page-servicos" class="page"><div class="heading"><div><div class="eyebrow">Operação</div><h1>Ordens de serviço</h1><p>Histórico de revisões, manutenções e ajustes realizados.</p></div><button class="btn primary" onclick="openModal()">＋ Nova ordem</button></div><div class="card"><div class="card-body"><div class="filterbar"><input class="field search" id="service-search" placeholder="Buscar serviço, ativo ou responsável…" oninput="renderServices()"><select class="field" id="type-filter" onchange="renderServices()"><option value="">Todos os tipos</option><option>Revisão</option><option>Manutenção preventiva</option><option>Manutenção corretiva</option><option>Ajuste</option></select><select class="field" id="status-filter" onchange="renderServices()"><option value="">Todos os status</option><option>Concluído</option><option>Em andamento</option><option>Agendado</option><option>Aguardando peça</option></select></div><div class="table-wrap" id="services-table"></div></div></div></section>
 <section id="page-equipamentos" class="page"><div class="heading"><div><div class="eyebrow">Patrimônio técnico</div><h1>Equipamentos</h1><p>Ativos acompanhados pela equipe do NUTEC.</p></div><button class="btn primary" onclick="addEquipment()">＋ Novo equipamento</button></div><div class="equipment-grid" id="equipment-grid"></div></section>
-<section id="page-relatorios" class="page"><div class="heading"><div><div class="eyebrow">Acompanhamento</div><h1>Relatórios</h1><p>Consulte e exporte o histórico de atividades do setor.</p></div><div class="report-actions"><button class="btn" onclick="downloadCSV()">↓ Exportar CSV</button><button class="btn primary" onclick="window.print()">Imprimir relatório</button></div></div><div class="stats" id="report-stats"></div><div class="card"><div class="card-head"><h2>Histórico de serviços</h2><small id="report-count"></small></div><div class="card-body"><div class="table-wrap" id="report-table"></div></div></div><p class="help" style="margin-top:12px">O relatório inclui responsável, especificações registradas e arquivos anexados disponíveis no navegador.</p></section>
+<section id="page-relatorios" class="page"><div class="heading"><div><div class="eyebrow">Acompanhamento</div><h1>Relatórios</h1><p>Consulte e exporte o histórico de atividades do setor.</p></div><div class="report-actions"><button class="btn" onclick="downloadCSV()">↓ Exportar CSV</button><button class="btn primary" onclick="window.print()">Imprimir relatório</button></div></div><div class="stats" id="report-stats"></div><div class="card"><div class="card-head"><h2>Histórico de serviços</h2><small id="report-count"></small></div><div class="card-body"><div class="table-wrap" id="report-table"></div></div></div><p class="help" style="margin-top:12px">O relatório inclui responsável, especificações registradas e arquivos anexados salvos na nuvem do NUTEC.</p></section>
 <section id="page-equipe" class="page"><div class="heading"><div><div class="eyebrow">Pessoas</div><h1>Equipe</h1><p>Distribuição de atividades registradas por responsável.</p></div><button class="btn primary" onclick="addMember()">＋ Adicionar pessoa</button></div><div class="card"><div class="card-head"><h2>Equipe NUTEC</h2><small>volume de serviços registrados</small></div><div class="card-body" id="team-page"></div></div></section>
 </div></main></div>
 <div class="auth-gate" id="auth-gate" role="dialog" aria-modal="true" aria-labelledby="auth-title">
@@ -89,12 +93,12 @@ body.dark .btn.danger:hover{background:#4b242b}
     <p>Acesse o sistema com sua conta Google.</p>
     <button class="btn auth-google" id="google-login" type="button" disabled><span class="google-g" aria-hidden="true">G</span> Continuar com o Google</button>
     <p class="auth-status" id="auth-status" role="status" aria-live="polite">Carregando autenticação…</p>
-    <p class="auth-note">A entrada Google precisa ser configurada no projeto Firebase do NUTEC.</p>
+    <p class="auth-note">Dados compartilhados em tempo real com a equipe pelo Firebase do NUTEC.</p>
   </section>
 </div>
-<div class="modal-bg" id="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h2 id="modal-title">Nova ordem de serviço</h2><button class="x" type="button" onclick="closeModal()">×</button></div><form class="form" id="service-form"><div class="form-grid"><div class="control"><label>Tipo de serviço *</label><select name="type" required><option value="">Selecione</option><option>Revisão</option><option>Manutenção preventiva</option><option>Manutenção corretiva</option><option>Ajuste</option></select></div><div class="control"><label>Status *</label><select name="status" required><option>Concluído</option><option>Em andamento</option><option>Agendado</option><option>Aguardando peça</option></select></div><div class="control"><label>Equipamento / ativo *</label><select id="equipment-select" onchange="toggleCustomEquipment()" required></select><input id="custom-equipment" class="field" placeholder="Digite o nome do equipamento" style="display:none;margin-top:6px"><input type="hidden" name="equipment" id="equipment-value"></div><div class="control"><label>Responsável *</label><select id="responsible-select" onchange="toggleCustomResponsible()" required></select><input id="custom-responsible" class="field" placeholder="Digite o nome do responsável" style="display:none;margin-top:6px"><input type="hidden" name="responsible" id="responsible-value"></div><div class="control"><label>Data do serviço *</label><input type="date" name="date" required></div><div class="control"><label>Próxima revisão</label><input type="date" name="nextDate"></div><div class="control full"><label>Especificações e serviço realizado *</label><textarea name="details" required placeholder="Descreva o que foi revisado, mantido ou ajustado; medições, peças e observações…"></textarea></div><div class="control full"><label>Anexar arquivos</label><input type="file" name="files" multiple><div id="existing-files-wrap" class="attach-list"></div><span class="help">Fotos, laudos e documentos (até 1,5 MB cada). Armazenados neste navegador neste protótipo.</span></div></div><div class="modal-actions"><button type="button" class="btn" onclick="closeModal()">Cancelar</button><button class="btn primary" type="submit">Salvar serviço</button></div></form></div></div>
-<div class="modal-bg" id="equipment-modal-bg" onclick="if(event.target===this)closeEquipmentModal()"><div class="modal" style="max-width:520px"><div class="modal-head"><h2 id="equipment-modal-title">Novo equipamento</h2><button class="x" type="button" onclick="closeEquipmentModal()">×</button></div><form class="form" id="equipment-form"><div class="form-grid"><div class="control full"><label>Nome do equipamento ou ativo *</label><input type="text" name="name" required placeholder="Ex.: Balança analítica BA-01"></div><div class="control"><label>Código patrimonial</label><input type="text" name="code" placeholder="Ex.: NUT-001"></div><div class="control"><label>Status</label><select name="status"><option value="Operacional">Operacional</option><option value="Atenção">Atenção</option><option value="Em manutenção">Em manutenção</option></select></div><div class="control"><label>Categoria</label><input type="text" name="category" placeholder="Ex.: Instrumentação"></div><div class="control"><label>Localização</label><input type="text" name="location" placeholder="Ex.: Laboratório 01"></div></div><div class="modal-actions"><button type="button" class="btn" onclick="closeEquipmentModal()">Cancelar</button><button class="btn primary" type="submit">Salvar equipamento</button></div></form></div></div>
-<div class="modal-bg" id="member-modal-bg" onclick="if(event.target===this)closeMemberModal()"><div class="modal" style="max-width:460px"><div class="modal-head"><h2 id="member-modal-title">Adicionar integrante</h2><button class="x" type="button" onclick="closeMemberModal()">×</button></div><form class="form" id="member-form"><div class="form-grid"><div class="control full"><label>Nome completo *</label><input type="text" name="name" required placeholder="Digite o nome do integrante"></div><div class="control full"><label>Função no setor</label><input type="text" name="role" placeholder="Ex.: Técnico de laboratório"></div></div><div class="modal-actions"><button type="button" class="btn" onclick="closeMemberModal()">Cancelar</button><button class="btn primary" type="submit">Salvar integrante</button></div></form></div></div>
+<div class="modal-bg" id="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h2 id="modal-title">Nova ordem de serviço</h2><button class="x" type="button" onclick="closeModal()">×</button></div><form class="form" id="service-form"><div class="form-grid"><div class="control"><label>Tipo de serviço *</label><select name="type" required><option value="">Selecione</option><option>Revisão</option><option>Manutenção preventiva</option><option>Manutenção corretiva</option><option>Ajuste</option></select></div><div class="control"><label>Status *</label><select name="status" required><option>Concluído</option><option>Em andamento</option><option>Agendado</option><option>Aguardando peça</option></select></div><div class="control"><label>Equipamento / ativo *</label><select id="equipment-select" onchange="toggleCustomEquipment()" required></select><input id="custom-equipment" class="field" placeholder="Digite o nome do equipamento" style="display:none;margin-top:6px"><input type="hidden" name="equipment" id="equipment-value"></div><div class="control"><label>Responsável *</label><select id="responsible-select" onchange="toggleCustomResponsible()" required></select><input id="custom-responsible" class="field" placeholder="Digite o nome do responsável" style="display:none;margin-top:6px"><input type="hidden" name="responsible" id="responsible-value"></div><div class="control"><label>Data do serviço *</label><input type="date" name="date" required></div><div class="control"><label>Próxima revisão</label><input type="date" name="nextDate"></div><div class="control full"><label>Especificações e serviço realizado *</label><textarea name="details" required placeholder="Descreva o que foi revisado, mantido ou ajustado; medições, peças e observações…"></textarea></div><div class="control full"><label>Anexar arquivos</label><input type="file" name="files" multiple><div id="existing-files-wrap" class="attach-list"></div><span class="help">Fotos (otimizadas automaticamente) e documentos pequenos sincronizados na nuvem.</span></div></div><div class="modal-actions"><button type="button" class="btn" onclick="closeModal()">Cancelar</button><button class="btn primary" id="service-submit" type="submit">Salvar serviço</button></div></form></div></div>
+<div class="modal-bg" id="equipment-modal-bg" onclick="if(event.target===this)closeEquipmentModal()"><div class="modal" style="max-width:520px"><div class="modal-head"><h2 id="equipment-modal-title">Novo equipamento</h2><button class="x" type="button" onclick="closeEquipmentModal()">×</button></div><form class="form" id="equipment-form"><div class="form-grid"><div class="control full"><label>Nome do equipamento ou ativo *</label><input type="text" name="name" required placeholder="Ex.: Computador Lab-01"></div><div class="control"><label>Código patrimonial</label><input type="text" name="code" placeholder="Ex.: NUT-001"></div><div class="control"><label>Status</label><select name="status"><option value="Operacional">Operacional</option><option value="Atenção">Atenção</option><option value="Em manutenção">Em manutenção</option></select></div><div class="control"><label>Categoria</label><input type="text" name="category" placeholder="Ex.: Informática / Rede"></div><div class="control"><label>Localização</label><input type="text" name="location" placeholder="Ex.: Sala 01"></div></div><div class="modal-actions"><button type="button" class="btn" onclick="closeEquipmentModal()">Cancelar</button><button class="btn primary" id="equipment-submit" type="submit">Salvar equipamento</button></div></form></div></div>
+<div class="modal-bg" id="member-modal-bg" onclick="if(event.target===this)closeMemberModal()"><div class="modal" style="max-width:460px"><div class="modal-head"><h2 id="member-modal-title">Adicionar integrante</h2><button class="x" type="button" onclick="closeMemberModal()">×</button></div><form class="form" id="member-form"><div class="form-grid"><div class="control full"><label>Nome completo *</label><input type="text" name="name" required placeholder="Digite o nome do integrante"></div><div class="control full"><label>Função no setor</label><input type="text" name="role" placeholder="Ex.: Estagiário / Coordenador"></div><div class="control full"><label>E-mail Google (opcional)</label><input type="email" name="email" placeholder="nome@gmail.com"></div></div><div class="modal-actions"><button type="button" class="btn" onclick="closeMemberModal()">Cancelar</button><button class="btn primary" id="member-submit" type="submit">Salvar integrante</button></div></form></div></div>
 <div class="modal-bg" id="confirm-modal-bg" onclick="if(event.target===this)closeConfirm()"><div class="modal" style="max-width:420px"><div class="modal-head"><h2 id="confirm-title">Confirmar ação</h2><button class="x" type="button" onclick="closeConfirm()">×</button></div><div class="form"><p id="confirm-message" style="font-size:13px;color:var(--muted);line-height:1.5;margin-top:0"></p><div class="modal-actions"><button type="button" class="btn" onclick="closeConfirm()">Cancelar</button><button type="button" class="btn danger" id="confirm-ok">Excluir</button></div></div></div></div>
 <div class="modal-bg" id="admin-modal-bg" onclick="if(event.target===this)closeAdmin()"><div class="modal" style="max-width:440px"><div class="modal-head"><h2 id="admin-title">Acesso de administrador</h2><button class="x" type="button" onclick="closeAdmin()">×</button></div><form class="form" id="admin-form"><p id="admin-message" style="font-size:12px;color:var(--muted);line-height:1.5;margin-top:0"></p><div class="control"><label id="admin-password-label">Senha</label><input type="password" id="admin-password" required autocomplete="current-password"></div><div class="control" id="admin-confirm-wrap" style="display:none;margin-top:12px"><label>Confirmar senha</label><input type="password" id="admin-confirm" autocomplete="new-password"></div><div class="modal-actions split"><button type="button" class="btn danger" id="admin-reset-btn" style="display:none" onclick="resetAdminPin()">Remover senha</button><div class="row-actions" style="margin-left:auto"><button type="button" class="btn" onclick="closeAdmin()">Cancelar</button><button class="btn primary" id="admin-submit" type="submit">Entrar</button></div></div></form></div></div>
 <div class="toast" id="toast"></div>
@@ -102,6 +106,13 @@ body.dark .btn.danger:hover{background:#4b242b}
 const LEGACY_SEED_MEMBERS = new Set(['Marcos Oliveira', 'Ana Paula Santos', 'Rafael Costa', 'Juliana Mendes']);
 const LEGACY_SEED_EQUIPMENT = new Set(['Cromatógrafo GC-01', 'Balança analítica BA-03', 'Capela química CP-02', 'Estufa de secagem ES-01', 'pHmetro PH-05']);
 const LEGACY_SEED_SERVICE_IDS = new Set([1, 2, 3, 4, 5]);
+const MAX_ATTACHMENTS_PAYLOAD = 750000;
+
+let members = [];
+let equipment = [];
+let services = [];
+let cloudStore = null;
+let cloudStatus = 'connecting'; // 'connecting' | 'synced' | 'error' | 'disconnected'
 
 const iso = (d = 0) => {
   const x = new Date();
@@ -112,48 +123,6 @@ const iso = (d = 0) => {
 const escapeText = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[ch]));
-
-function load(key, fallback) {
-  try {
-    const raw = localStorage.getItem('nutec_' + key);
-    if (raw === null) return fallback;
-    const v = JSON.parse(raw);
-    return Array.isArray(v) ? v : fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-let members = load('members', []);
-let equipment = load('equipment', []);
-let services = load('services', []);
-
-function clearLegacyExamplesOnce() {
-  if (localStorage.getItem('nutec_clean_v1') === '1') return;
-  members = members.filter(m => m && !LEGACY_SEED_MEMBERS.has(m.name));
-  equipment = equipment.filter(e => e && !LEGACY_SEED_EQUIPMENT.has(e.name));
-  services = services.filter(s => s && !(LEGACY_SEED_SERVICE_IDS.has(s.id) && (LEGACY_SEED_EQUIPMENT.has(s.equipment) || LEGACY_SEED_MEMBERS.has(s.responsible))));
-  try {
-    localStorage.setItem('nutec_members', JSON.stringify(members));
-    localStorage.setItem('nutec_equipment', JSON.stringify(equipment));
-    localStorage.setItem('nutec_services', JSON.stringify(services));
-    localStorage.setItem('nutec_clean_v1', '1');
-  } catch {}
-}
-clearLegacyExamplesOnce();
-
-function persist() {
-  try {
-    localStorage.setItem('nutec_members', JSON.stringify(members));
-    localStorage.setItem('nutec_equipment', JSON.stringify(equipment));
-    localStorage.setItem('nutec_services', JSON.stringify(services));
-    return true;
-  } catch (err) {
-    console.error('Falha ao salvar dados no navegador:', err);
-    toast('Não foi possível salvar. O armazenamento do navegador pode estar cheio ou bloqueado.');
-    return false;
-  }
-}
 
 function dateFmt(s) {
   if (!s) return '—';
@@ -193,7 +162,142 @@ function toast(msg) {
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// --- Status da nuvem (Firestore) ---
+function setSyncIndicator(state, label, sub) {
+  const dot = document.getElementById('sync-dot');
+  const lbl = document.getElementById('sync-label');
+  const subEl = document.getElementById('sync-sub');
+  if (!dot || !lbl || !subEl) return;
+  dot.classList.remove('connecting', 'error');
+  if (state === 'connecting') dot.classList.add('connecting');
+  if (state === 'error') dot.classList.add('error');
+  lbl.textContent = label;
+  if (sub) subEl.textContent = sub;
+}
+
+function showCloudBanner(message) {
+  const banner = document.getElementById('cloud-banner');
+  const text = document.getElementById('cloud-banner-text');
+  if (!banner || !text) return;
+  if (message) {
+    text.textContent = message;
+    banner.classList.add('show');
+  } else {
+    banner.classList.remove('show');
+  }
+}
+
+function readPendingLocalData() {
+  if (localStorage.getItem('nutec_migrated_to_cloud_v1') === '1') return null;
+  const parseArr = key => {
+    try {
+      const v = JSON.parse(localStorage.getItem('nutec_' + key));
+      return Array.isArray(v) ? v : [];
+    } catch { return []; }
+  };
+  const localMembers = parseArr('members').filter(m => m && m.name && !LEGACY_SEED_MEMBERS.has(m.name));
+  const localEquipment = parseArr('equipment').filter(e => e && e.name && !LEGACY_SEED_EQUIPMENT.has(e.name));
+  const localServices = parseArr('services').filter(s => s && !(LEGACY_SEED_SERVICE_IDS.has(s.id) && (LEGACY_SEED_EQUIPMENT.has(s.equipment) || LEGACY_SEED_MEMBERS.has(s.responsible))));
+  if (!localMembers.length && !localEquipment.length && !localServices.length) return null;
+  return { members: localMembers, equipment: localEquipment, services: localServices };
+}
+
+function checkLocalMigrationBanner() {
+  const banner = document.getElementById('migrate-banner');
+  if (!banner) return;
+  const pending = cloudStatus === 'synced' ? readPendingLocalData() : null;
+  banner.classList.toggle('show', Boolean(pending));
+}
+
+function dismissLocalMigration() {
+  localStorage.setItem('nutec_migrated_to_cloud_v1', '1');
+  document.getElementById('migrate-banner').classList.remove('show');
+}
+
+async function migrateLocalToCloud() {
+  if (!cloudStore) { toast('Aguarde a conexão com a nuvem.'); return; }
+  const pending = readPendingLocalData();
+  if (!pending) { dismissLocalMigration(); return; }
+  const btn = document.getElementById('migrate-btn');
+  btn.disabled = true;
+  btn.textContent = 'Enviando…';
+  try {
+    const count = await cloudStore.importLocalData(pending);
+    localStorage.setItem('nutec_migrated_to_cloud_v1', '1');
+    localStorage.removeItem('nutec_members');
+    localStorage.removeItem('nutec_equipment');
+    localStorage.removeItem('nutec_services');
+    document.getElementById('migrate-banner').classList.remove('show');
+    toast(count + ' registro(s) enviado(s) para a nuvem.');
+  } catch (err) {
+    toast(err.message || 'Erro ao enviar registros locais.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Enviar para a nuvem';
+  }
+}
+
+function handleCloudEvent(event) {
+  if (event.type === 'connecting') {
+    cloudStatus = 'connecting';
+    setSyncIndicator('connecting', 'Conectando à nuvem…', 'Sincronizando · NUTEC');
+    showCloudBanner('');
+    renderAll();
+    return;
+  }
+  if (event.type === 'disconnected') {
+    cloudStatus = 'disconnected';
+    members = [];
+    equipment = [];
+    services = [];
+    setSyncIndicator('connecting', 'Aguardando login…', 'Banco compartilhado · NUTEC');
+    showCloudBanner('');
+    document.getElementById('migrate-banner').classList.remove('show');
+    renderAll();
+    return;
+  }
+  if (event.type === 'error') {
+    cloudStatus = 'error';
+    setSyncIndicator('error', 'Erro de sincronização', 'Verifique o Firebase Console');
+    showCloudBanner(event.message);
+    renderAll();
+    return;
+  }
+  if (event.type === 'partial' || event.type === 'synced') {
+    members = event.state.members || [];
+    equipment = event.state.equipment || [];
+    services = event.state.services || [];
+    if (event.type === 'synced') {
+      cloudStatus = 'synced';
+      setSyncIndicator('synced', 'Sincronizado na nuvem', 'Tempo real · NUTEC');
+      showCloudBanner('');
+      checkLocalMigrationBanner();
+    }
+    renderAll();
+  }
+}
+
+function bindCloud(store) {
+  if (!store || cloudStore === store) return;
+  cloudStore = store;
+  cloudStore.subscribe(handleCloudEvent);
+}
+if (window.nutecCloud) bindCloud(window.nutecCloud);
+window.addEventListener('nutec:cloud-ready', ev => bindCloud(ev.detail || window.nutecCloud));
+
+function ensureCloudReady() {
+  if (!cloudStore) {
+    toast('Aguarde a inicialização do Firebase.');
+    return false;
+  }
+  if (cloudStatus === 'error') {
+    toast('Ative o Cloud Firestore e publique as regras no Firebase Console para salvar.');
+    return false;
+  }
+  return true;
 }
 
 // --- Tema ---
@@ -214,7 +318,7 @@ function toggleTheme() {
   applyTheme();
 }
 
-// --- Administrador (edição liberada por padrão se não houver senha; sessão persistida quando houver senha) ---
+// --- Administrador local (será substituído por perfis Google/Firestore na Etapa 2) ---
 const hasAdminPin = () => Boolean(localStorage.getItem('nutec_admin_pin'));
 let isAdmin = !hasAdminPin() || localStorage.getItem('nutec_admin_unlocked') === '1';
 let pendingAdminAction = null;
@@ -282,14 +386,8 @@ document.getElementById('admin-form').addEventListener('submit', async ev => {
   const pwd = document.getElementById('admin-password').value;
   const setup = !hasAdminPin();
   if (setup) {
-    if (pwd.length < 6) {
-      toast('Use uma senha com pelo menos 6 caracteres.');
-      return;
-    }
-    if (pwd !== document.getElementById('admin-confirm').value) {
-      toast('As senhas não conferem.');
-      return;
-    }
+    if (pwd.length < 6) { toast('Use uma senha com pelo menos 6 caracteres.'); return; }
+    if (pwd !== document.getElementById('admin-confirm').value) { toast('As senhas não conferem.'); return; }
     localStorage.setItem('nutec_admin_pin', await passwordDigest(pwd));
     localStorage.setItem('nutec_admin_unlocked', '1');
     isAdmin = true;
@@ -343,10 +441,10 @@ function closeConfirm() {
   confirmCallback = null;
   document.getElementById('confirm-modal-bg').classList.remove('show');
 }
-document.getElementById('confirm-ok').addEventListener('click', () => {
+document.getElementById('confirm-ok').addEventListener('click', async () => {
   const fn = confirmCallback;
   closeConfirm();
-  if (typeof fn === 'function') fn();
+  if (typeof fn === 'function') await fn();
 });
 
 // --- Navegação ---
@@ -365,7 +463,26 @@ function showPage(name) {
 }
 document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => showPage(b.dataset.page));
 
+// --- Delegação de ações (segura para IDs string do Firestore) ---
+document.addEventListener('click', ev => {
+  const btn = ev.target.closest('[data-action]');
+  if (!btn) return;
+  const action = btn.dataset.action;
+  const id = btn.dataset.id;
+  if (action === 'edit-service') openModal(id);
+  else if (action === 'delete-service') deleteService(id);
+  else if (action === 'view-files') viewFiles(id);
+  else if (action === 'edit-equipment') editEquipment(id);
+  else if (action === 'delete-equipment') removeEquipment(id);
+  else if (action === 'edit-member') editMember(id);
+  else if (action === 'delete-member') removeMember(id);
+});
+
 // --- Renderização ---
+function emptyMsg(defaultMsg) {
+  return cloudStatus === 'connecting' ? 'Carregando dados da nuvem…' : defaultMsg;
+}
+
 function renderAll() {
   renderHome();
   renderServices();
@@ -394,17 +511,17 @@ function renderHome() {
         '<tr><td><span class="asset">' + escapeText(s.type) + '</span><span class="sub">' + escapeText(s.equipment) + '</span></td>' +
         '<td>' + escapeText(s.responsible) + '</td><td>' + dateFmt(s.date) + '</td><td>' + badge(s.status) + '</td></tr>'
       ).join('') + '</tbody></table></div>'
-    : '<div class="empty">Nenhum serviço registrado.</div>';
+    : '<div class="empty">' + emptyMsg('Nenhum serviço registrado.') + '</div>';
 
   const counts = members.map(m => ({ m, n: month.filter(s => s.responsible === m.name).length })).sort((a, b) => b.n - a.n);
   const max = Math.max(...counts.map(x => x.n), 1);
   document.getElementById('team-summary').innerHTML = counts.length
     ? counts.map((x, i) =>
         '<div class="team-row"><div class="member ' + ['', 'green', 'gold', 'red'][i % 4] + '">' + escapeText(initials(x.m.name)) + '</div>' +
-        '<div class="team-info"><b>' + escapeText(x.m.name) + '</b><span>' + escapeText(x.m.role) + '</span>' +
+        '<div class="team-info"><b>' + escapeText(x.m.name) + '</b><span>' + escapeText(x.m.role || 'Equipe NUTEC') + '</span>' +
         '<div class="bar"><i style="width:' + (x.n / max * 100) + '%"></i></div></div><div class="count">' + x.n + '</div></div>'
       ).join('')
-    : '<div class="empty">Cadastre os integrantes da equipe.</div>';
+    : '<div class="empty">' + emptyMsg('Cadastre os integrantes da equipe.') + '</div>';
 
   const upcoming = services.filter(s => s.nextDate && s.nextDate >= iso(0)).sort((a, b) => a.nextDate.localeCompare(b.nextDate)).slice(0, 4);
   document.getElementById('upcoming').innerHTML = upcoming.length
@@ -412,14 +529,14 @@ function renderHome() {
         '<div class="feed-item"><div class="feed-ico">↻</div><div><div class="feed-title">' + escapeText(s.equipment) + '</div>' +
         '<div class="feed-desc">Revisão prevista · ' + escapeText(s.responsible) + '</div></div><div class="feed-time">' + dateFmt(s.nextDate) + '</div></div>'
       ).join('')
-    : '<div class="empty">Nenhuma revisão prevista cadastrada.</div>';
+    : '<div class="empty">' + emptyMsg('Nenhuma revisão prevista cadastrada.') + '</div>';
 
   document.getElementById('equip-summary').innerHTML = equipment.length
     ? equipment.slice(0, 4).map(e =>
         '<div class="feed-item"><div class="feed-ico">' + escapeText(e.icon || '▣') + '</div><div><div class="feed-title">' + escapeText(e.name) + '</div>' +
-        '<div class="feed-desc">' + escapeText(e.code) + ' · ' + escapeText(e.location) + '</div></div>' + badge(e.status || 'Operacional') + '</div>'
+        '<div class="feed-desc">' + escapeText(e.code || 'Sem código') + ' · ' + escapeText(e.location || 'NUTEC') + '</div></div>' + badge(e.status || 'Operacional') + '</div>'
       ).join('')
-    : '<div class="empty">Nenhum equipamento cadastrado.</div>';
+    : '<div class="empty">' + emptyMsg('Nenhum equipamento cadastrado.') + '</div>';
 }
 
 function renderServices() {
@@ -431,43 +548,50 @@ function renderServices() {
     .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
   const body = rows.map(s => {
-    const files = (s.files || []).length ? '<button class="btn soft" type="button" onclick="viewFiles(' + s.id + ')">📎 ' + s.files.length + '</button>' : '—';
-    const actions = '<div class="row-actions"><button class="btn soft" type="button" onclick="openModal(' + s.id + ')">✎ Editar</button><button class="btn" type="button" title="Excluir" onclick="deleteService(' + s.id + ')">×</button></div>';
+    const sid = escapeText(s.id);
+    const files = (s.files || []).length ? '<button class="btn soft" type="button" data-action="view-files" data-id="' + sid + '">📎 ' + s.files.length + '</button>' : '—';
+    const actions = '<div class="row-actions"><button class="btn soft" type="button" data-action="edit-service" data-id="' + sid + '">✎ Editar</button><button class="btn" type="button" title="Excluir" data-action="delete-service" data-id="' + sid + '">×</button></div>';
     return '<tr><td><span class="asset">' + escapeText(s.type) + '</span><span class="sub">' + escapeText((s.details || '').slice(0, 70)) + ((s.details || '').length > 70 ? '…' : '') + '</span></td>' +
       '<td>' + escapeText(s.equipment) + '</td><td>' + escapeText(s.responsible) + '</td><td>' + dateFmt(s.date) + '</td><td>' + badge(s.status) + '</td><td>' + files + '</td><td>' + actions + '</td></tr>';
   }).join('');
 
   document.getElementById('services-table').innerHTML = body
     ? '<table class="table"><thead><tr><th>Serviço</th><th>Equipamento</th><th>Responsável</th><th>Data</th><th>Status</th><th>Anexos</th><th></th></tr></thead><tbody>' + body + '</tbody></table>'
-    : '<div class="empty">' + (services.length ? 'Nenhuma ordem corresponde aos filtros.' : 'Nenhuma ordem de serviço cadastrada ainda.') + '</div>';
+    : '<div class="empty">' + emptyMsg(services.length ? 'Nenhuma ordem corresponde aos filtros.' : 'Nenhuma ordem de serviço cadastrada ainda.') + '</div>';
 }
 
 function renderEquipment() {
-  document.getElementById('equipment-grid').innerHTML = equipment.length
-    ? equipment.map((e, i) =>
-        '<article class="equip-card"><div class="equip-top"><div class="equip-icon">' + escapeText(e.icon || '▣') + '</div>' + badge(e.status || 'Operacional') + '</div>' +
-        '<h3>' + escapeText(e.name) + '</h3><p>' + escapeText(e.category || 'Equipamento técnico') + '</p>' +
-        '<div class="equip-meta"><span>' + escapeText(e.code || 'Sem código') + '</span><span>' + escapeText(e.location || 'NUTEC') + '</span></div>' +
-        '<div class="tag-row"><span class="mini-tag">' + services.filter(s => s.equipment === e.name).length + ' serviços registrados</span>' +
-        '<div class="row-actions" style="margin-left:auto"><button class="btn soft" type="button" onclick="editEquipment(' + i + ')">Editar</button><button class="btn" type="button" title="Remover" onclick="removeEquipment(' + i + ')">×</button></div></div></article>'
-      ).join('')
-    : '<div class="empty" style="grid-column:1/-1">Nenhum equipamento cadastrado. Clique em "＋ Novo equipamento" para começar.</div>';
+  const sorted = [...equipment].sort((a, b) => (a.name || '').localeCompare(b.name || '', 'pt-BR'));
+  document.getElementById('equipment-grid').innerHTML = sorted.length
+    ? sorted.map(e => {
+        const eid = escapeText(e.id);
+        return '<article class="equip-card"><div class="equip-top"><div class="equip-icon">' + escapeText(e.icon || '▣') + '</div>' + badge(e.status || 'Operacional') + '</div>' +
+          '<h3>' + escapeText(e.name) + '</h3><p>' + escapeText(e.category || 'Equipamento técnico') + '</p>' +
+          '<div class="equip-meta"><span>' + escapeText(e.code || 'Sem código') + '</span><span>' + escapeText(e.location || 'NUTEC') + '</span></div>' +
+          '<div class="tag-row"><span class="mini-tag">' + services.filter(s => s.equipment === e.name).length + ' serviços registrados</span>' +
+          '<div class="row-actions" style="margin-left:auto"><button class="btn soft" type="button" data-action="edit-equipment" data-id="' + eid + '">Editar</button><button class="btn" type="button" title="Remover" data-action="delete-equipment" data-id="' + eid + '">×</button></div></div></article>';
+      }).join('')
+    : '<div class="empty" style="grid-column:1/-1">' + emptyMsg('Nenhum equipamento cadastrado. Clique em "＋ Novo equipamento" para começar.') + '</div>';
 }
 
 function renderTeam() {
-  const counts = members.map((m, i) => ({
-    m, i,
-    n: services.filter(s => s.responsible === m.name).length,
-    done: services.filter(s => s.responsible === m.name && s.status === 'Concluído').length
-  }));
+  const counts = [...members]
+    .sort((a, b) => (a.name || '').localeCompare(b.name || '', 'pt-BR'))
+    .map(m => ({
+      m,
+      n: services.filter(s => s.responsible === m.name).length,
+      done: services.filter(s => s.responsible === m.name && s.status === 'Concluído').length
+    }));
   document.getElementById('team-page').innerHTML = counts.length
-    ? counts.map((x, i) =>
-        '<div class="team-row" style="padding:16px 6px"><div class="member ' + ['', 'green', 'gold', 'red'][i % 4] + '" style="width:40px;height:40px">' + escapeText(initials(x.m.name)) + '</div>' +
-        '<div class="team-info"><b>' + escapeText(x.m.name) + '</b><span>' + escapeText(x.m.role || 'Equipe NUTEC') + '</span></div>' +
-        '<span class="mini-tag">' + x.done + ' concluídos</span><div class="count" style="min-width:85px;text-align:right">' + x.n + ' serviços</div>' +
-        '<div class="row-actions"><button class="btn soft" type="button" onclick="editMember(' + x.i + ')">Editar</button><button class="btn" type="button" title="Remover" onclick="removeMember(' + x.i + ')">×</button></div></div>'
-      ).join('')
-    : '<div class="empty">Equipe ainda não cadastrada. Clique em "＋ Adicionar pessoa" para incluir integrantes.</div>';
+    ? counts.map((x, i) => {
+        const mid = escapeText(x.m.id);
+        const sub = x.m.email ? (escapeText(x.m.role || 'Equipe NUTEC') + ' · ' + escapeText(x.m.email)) : escapeText(x.m.role || 'Equipe NUTEC');
+        return '<div class="team-row" style="padding:16px 6px"><div class="member ' + ['', 'green', 'gold', 'red'][i % 4] + '" style="width:40px;height:40px">' + escapeText(initials(x.m.name)) + '</div>' +
+          '<div class="team-info"><b>' + escapeText(x.m.name) + '</b><span>' + sub + '</span></div>' +
+          '<span class="mini-tag">' + x.done + ' concluídos</span><div class="count" style="min-width:85px;text-align:right">' + x.n + ' serviços</div>' +
+          '<div class="row-actions"><button class="btn soft" type="button" data-action="edit-member" data-id="' + mid + '">Editar</button><button class="btn" type="button" title="Remover" data-action="delete-member" data-id="' + mid + '">×</button></div></div>';
+      }).join('')
+    : '<div class="empty">' + emptyMsg('Equipe ainda não cadastrada. Clique em "＋ Adicionar pessoa" para incluir integrantes.') + '</div>';
 }
 
 function renderReports() {
@@ -481,12 +605,13 @@ function renderReports() {
   document.getElementById('report-count').textContent = services.length + ' registros';
   document.getElementById('report-table').innerHTML = services.length
     ? '<table class="table"><thead><tr><th>Data</th><th>Tipo</th><th>Equipamento</th><th>Responsável</th><th>Especificações</th><th>Status</th><th>Anexos</th></tr></thead><tbody>' +
-      [...services].sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(s =>
-        '<tr><td>' + dateFmt(s.date) + '</td><td>' + escapeText(s.type) + '</td><td>' + escapeText(s.equipment) + '</td><td>' + escapeText(s.responsible) + '</td>' +
-        '<td style="min-width:230px">' + escapeText(s.details) + '</td><td>' + badge(s.status) + '</td>' +
-        '<td>' + ((s.files || []).length ? '<button class="btn soft" type="button" onclick="viewFiles(' + s.id + ')">📎 ' + s.files.length + '</button>' : '—') + '</td></tr>'
-      ).join('') + '</tbody></table>'
-    : '<div class="empty">Adicione ordens de serviço para montar o relatório.</div>';
+      [...services].sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(s => {
+        const sid = escapeText(s.id);
+        return '<tr><td>' + dateFmt(s.date) + '</td><td>' + escapeText(s.type) + '</td><td>' + escapeText(s.equipment) + '</td><td>' + escapeText(s.responsible) + '</td>' +
+          '<td style="min-width:230px">' + escapeText(s.details) + '</td><td>' + badge(s.status) + '</td>' +
+          '<td>' + ((s.files || []).length ? '<button class="btn soft" type="button" data-action="view-files" data-id="' + sid + '">📎 ' + s.files.length + '</button>' : '—') + '</td></tr>';
+      }).join('') + '</tbody></table>'
+    : '<div class="empty">' + emptyMsg('Adicione ordens de serviço para montar o relatório.') + '</div>';
 }
 
 // --- Selects da Ordem de Serviço ---
@@ -495,11 +620,13 @@ function fillSelects() {
   const rs = document.getElementById('responsible-select');
   const prevEq = es.value;
   const prevResp = rs.value;
+  const eqSorted = [...equipment].sort((a, b) => (a.name || '').localeCompare(b.name || '', 'pt-BR'));
+  const memSorted = [...members].sort((a, b) => (a.name || '').localeCompare(b.name || '', 'pt-BR'));
   es.innerHTML = '<option value="">Selecione um equipamento</option>' +
-    equipment.map(e => '<option value="' + escapeText(e.name) + '">' + escapeText(e.name) + '</option>').join('') +
+    eqSorted.map(e => '<option value="' + escapeText(e.name) + '">' + escapeText(e.name) + '</option>').join('') +
     '<option value="__custom__">＋ Digitar outro equipamento…</option>';
   rs.innerHTML = '<option value="">Selecione o responsável</option>' +
-    members.map(m => '<option value="' + escapeText(m.name) + '">' + escapeText(m.name) + '</option>').join('') +
+    memSorted.map(m => '<option value="' + escapeText(m.name) + '">' + escapeText(m.name) + '</option>').join('') +
     '<option value="__custom__">＋ Digitar outro responsável…</option>';
   if (prevEq) es.value = prevEq;
   if (prevResp) rs.value = prevResp;
@@ -530,6 +657,58 @@ document.getElementById('custom-responsible').addEventListener('input', e => {
   document.getElementById('responsible-value').value = e.target.value.trim();
 });
 
+// --- Otimização de anexos para caber com folga no limite de 1 MB do Firestore ---
+function readFileAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error('Falha ao ler arquivo'));
+    reader.readAsDataURL(file);
+  });
+}
+
+function compressImageFile(file, maxSide = 1280, quality = 0.78) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      let { width, height } = img;
+      if (width > maxSide || height > maxSide) {
+        const scale = maxSide / Math.max(width, height);
+        width = Math.round(width * scale);
+        height = Math.round(height * scale);
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+      resolve({
+        name: file.name.replace(/\.[^.]+$/, '') + '.jpg',
+        type: 'image/jpeg',
+        data: canvas.toDataURL('image/jpeg', quality)
+      });
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error('Falha ao processar imagem'));
+    };
+    img.src = url;
+  });
+}
+
+async function prepareAttachment(file) {
+  if (file.type && file.type.startsWith('image/') && file.type !== 'image/svg+xml') {
+    try {
+      return await compressImageFile(file);
+    } catch {
+      // Fallback para leitura original se o navegador não decodificar o formato
+    }
+  }
+  const data = await readFileAsDataUrl(file);
+  return { name: file.name, type: file.type, data };
+}
+
 // --- Ordens de serviço ---
 let editingServiceId = null;
 let editingServiceFiles = [];
@@ -545,6 +724,17 @@ function renderExistingFiles() {
 function removeEditingFile(idx) {
   editingServiceFiles.splice(idx, 1);
   renderExistingFiles();
+}
+
+function findMemberForLoggedUser() {
+  const user = window.nutecAuthUser;
+  if (!user) return null;
+  const uEmail = (user.email || '').trim().toLowerCase();
+  const uName = (user.displayName || '').trim().toLowerCase();
+  return members.find(m =>
+    (uEmail && (m.email || '').trim().toLowerCase() === uEmail) ||
+    (uName && (m.name || '').trim().toLowerCase() === uName)
+  ) || null;
 }
 
 function openModal(id) {
@@ -593,8 +783,15 @@ function openModal(id) {
       document.getElementById('equipment-select').value = '__custom__';
       toggleCustomEquipment();
     }
-    if (!members.length) {
+    const matched = findMemberForLoggedUser();
+    if (matched) {
+      document.getElementById('responsible-select').value = matched.name;
+      document.getElementById('responsible-value').value = matched.name;
+    } else if (!members.length) {
       document.getElementById('responsible-select').value = '__custom__';
+      if (window.nutecAuthUser?.displayName) {
+        document.getElementById('custom-responsible').value = window.nutecAuthUser.displayName;
+      }
       toggleCustomResponsible();
     }
   }
@@ -610,7 +807,9 @@ function closeModal() {
 
 document.getElementById('service-form').addEventListener('submit', async ev => {
   ev.preventDefault();
+  if (!ensureCloudReady()) return;
   const form = ev.currentTarget;
+  const submitBtn = document.getElementById('service-submit');
   const data = Object.fromEntries(new FormData(form).entries());
   const eqSelVal = document.getElementById('equipment-select').value;
   data.equipment = (eqSelVal === '__custom__' ? document.getElementById('custom-equipment').value : eqSelVal).trim();
@@ -619,40 +818,34 @@ document.getElementById('service-form').addEventListener('submit', async ev => {
   if (!data.equipment) { toast('Selecione ou digite o equipamento.'); return; }
   if (!data.responsible) { toast('Selecione ou digite o responsável.'); return; }
 
-  const files = Array.from(form.elements.files.files || []);
-  const attached = [...editingServiceFiles];
-  for (const file of files) {
-    if (file.size > 1500000) {
-      toast('Arquivo acima de 1,5 MB ignorado: ' + file.name);
-      continue;
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Salvando…';
+  try {
+    const files = Array.from(form.elements.files.files || []);
+    const attached = [...editingServiceFiles];
+    let totalSize = attached.reduce((sum, f) => sum + (f.data ? f.data.length : 0), 0);
+
+    for (const file of files) {
+      const prepared = await prepareAttachment(file);
+      const size = prepared.data ? prepared.data.length : 0;
+      if (totalSize + size > MAX_ATTACHMENTS_PAYLOAD) {
+        toast('Anexo muito grande para salvar na nuvem (limite ~500 KB por ordem): ' + file.name);
+        continue;
+      }
+      attached.push(prepared);
+      totalSize += size;
     }
-    attached.push({
-      name: file.name,
-      type: file.type,
-      data: await new Promise(resolve => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.readAsDataURL(file);
-      })
-    });
-  }
 
-  const prevServices = [...services];
-  if (editingServiceId) {
-    const i = services.findIndex(s => s.id === editingServiceId);
-    if (i >= 0) services[i] = { ...services[i], ...data, files: attached };
-  } else {
-    services.push({ id: Date.now(), ...data, files: attached });
+    const wasEditing = Boolean(editingServiceId);
+    await cloudStore.saveService(editingServiceId, { ...data, files: attached });
+    closeModal();
+    toast(wasEditing ? 'Ordem de serviço atualizada na nuvem.' : 'Ordem de serviço salva na nuvem.');
+  } catch (err) {
+    toast(err.message || 'Erro ao salvar ordem de serviço.');
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Salvar serviço';
   }
-
-  if (!persist()) {
-    services = prevServices;
-    return;
-  }
-  const wasEditing = Boolean(editingServiceId);
-  closeModal();
-  renderAll();
-  toast(wasEditing ? 'Ordem de serviço atualizada.' : 'Ordem de serviço salva.');
 });
 
 function viewFiles(id) {
@@ -663,28 +856,33 @@ function viewFiles(id) {
   win.document.write(
     '<title>Anexos · ' + escapeText(s.equipment) + '</title>' +
     '<body style="font:14px sans-serif;padding:24px"><h2>Anexos · ' + escapeText(s.equipment) + '</h2>' +
-    s.files.map(f => '<p><a href="' + escapeText(f.data) + '" download="' + escapeText(f.name) + '">' + escapeText(f.name) + '</a></p>').join('') +
+    s.files.map(f => {
+      const preview = (f.type || '').startsWith('image/') ? '<div style="margin:8px 0"><img src="' + escapeText(f.data) + '" style="max-width:480px;max-height:360px;border-radius:8px;border:1px solid #ddd"></div>' : '';
+      return '<div style="margin-bottom:16px"><a href="' + escapeText(f.data) + '" download="' + escapeText(f.name) + '">' + escapeText(f.name) + '</a>' + preview + '</div>';
+    }).join('') +
     '</body>'
   );
 }
 
 function deleteService(id) {
   if (!requireAdmin(() => deleteService(id))) return;
-  openConfirm('Excluir ordem de serviço', 'Tem certeza que deseja excluir este registro de serviço?', 'Excluir', () => {
-    services = services.filter(s => s.id !== id);
-    if (persist()) {
-      renderAll();
+  if (!ensureCloudReady()) return;
+  openConfirm('Excluir ordem de serviço', 'Tem certeza que deseja excluir este registro de serviço da nuvem?', 'Excluir', async () => {
+    try {
+      await cloudStore.deleteService(id);
       toast('Registro excluído.');
+    } catch (err) {
+      toast(err.message || 'Erro ao excluir registro.');
     }
   });
 }
 
-// --- Equipamentos (modal HTML) ---
-let editingEquipmentIndex = null;
+// --- Equipamentos (modal HTML + Firestore) ---
+let editingEquipmentId = null;
 
 function addEquipment() {
   if (!requireAdmin(() => addEquipment())) return;
-  editingEquipmentIndex = null;
+  editingEquipmentId = null;
   const form = document.getElementById('equipment-form');
   form.reset();
   form.elements.status.value = 'Operacional';
@@ -693,11 +891,11 @@ function addEquipment() {
   setTimeout(() => form.elements.name.focus(), 30);
 }
 
-function editEquipment(i) {
-  if (!requireAdmin(() => editEquipment(i))) return;
-  const e = equipment[i];
+function editEquipment(id) {
+  if (!requireAdmin(() => editEquipment(id))) return;
+  const e = equipment.find(x => x.id === id);
   if (!e) return;
-  editingEquipmentIndex = i;
+  editingEquipmentId = id;
   const form = document.getElementById('equipment-form');
   form.elements.name.value = e.name || '';
   form.elements.code.value = e.code || '';
@@ -710,63 +908,67 @@ function editEquipment(i) {
 }
 
 function closeEquipmentModal() {
-  editingEquipmentIndex = null;
+  editingEquipmentId = null;
   document.getElementById('equipment-modal-bg').classList.remove('show');
 }
 
-document.getElementById('equipment-form').addEventListener('submit', ev => {
+document.getElementById('equipment-form').addEventListener('submit', async ev => {
   ev.preventDefault();
+  if (!ensureCloudReady()) return;
   const form = ev.currentTarget;
+  const submitBtn = document.getElementById('equipment-submit');
   const name = form.elements.name.value.trim();
   if (!name) { toast('Informe o nome do equipamento.'); return; }
+  const prev = editingEquipmentId ? equipment.find(x => x.id === editingEquipmentId) : null;
   const entry = {
     name,
     code: form.elements.code.value.trim() || 'Sem código',
     category: form.elements.category.value.trim() || 'Equipamento técnico',
     location: form.elements.location.value.trim() || 'NUTEC',
     status: form.elements.status.value || 'Operacional',
-    icon: '▣'
+    icon: prev?.icon || '▣'
   };
-  if (editingEquipmentIndex !== null) {
-    const old = equipment[editingEquipmentIndex].name;
-    equipment[editingEquipmentIndex] = { ...equipment[editingEquipmentIndex], ...entry };
-    if (old !== name) {
-      services.forEach(s => { if (s.equipment === old) s.equipment = name; });
-    }
-  } else {
-    equipment.push(entry);
-  }
-  if (persist()) {
-    const wasEditing = editingEquipmentIndex !== null;
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Salvando…';
+  try {
+    const wasEditing = Boolean(editingEquipmentId);
+    await cloudStore.saveEquipment(editingEquipmentId, entry, prev?.name || null);
     closeEquipmentModal();
-    renderAll();
-    toast(wasEditing ? 'Equipamento atualizado.' : 'Equipamento adicionado.');
+    toast(wasEditing ? 'Equipamento atualizado na nuvem.' : 'Equipamento salvo na nuvem.');
+  } catch (err) {
+    toast(err.message || 'Erro ao salvar equipamento.');
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Salvar equipamento';
   }
 });
 
-function removeEquipment(i) {
-  if (!requireAdmin(() => removeEquipment(i))) return;
-  const e = equipment[i];
+function removeEquipment(id) {
+  if (!requireAdmin(() => removeEquipment(id))) return;
+  if (!ensureCloudReady()) return;
+  const e = equipment.find(x => x.id === id);
   if (!e) return;
   if (services.some(s => s.equipment === e.name)) {
     toast('Há serviços vinculados. Mantenha o equipamento ou edite os serviços antes.');
     return;
   }
-  openConfirm('Remover equipamento', 'Remover "' + e.name + '" da lista de equipamentos?', 'Remover', () => {
-    equipment.splice(i, 1);
-    if (persist()) {
-      renderAll();
+  openConfirm('Remover equipamento', 'Remover "' + e.name + '" da lista de equipamentos?', 'Remover', async () => {
+    try {
+      await cloudStore.deleteEquipment(id);
       toast('Equipamento removido.');
+    } catch (err) {
+      toast(err.message || 'Erro ao remover equipamento.');
     }
   });
 }
 
-// --- Equipe (modal HTML) ---
-let editingMemberIndex = null;
+// --- Equipe (modal HTML + Firestore) ---
+let editingMemberId = null;
 
 function addMember() {
   if (!requireAdmin(() => addMember())) return;
-  editingMemberIndex = null;
+  editingMemberId = null;
   const form = document.getElementById('member-form');
   form.reset();
   document.getElementById('member-modal-title').textContent = 'Adicionar integrante';
@@ -774,60 +976,69 @@ function addMember() {
   setTimeout(() => form.elements.name.focus(), 30);
 }
 
-function editMember(i) {
-  if (!requireAdmin(() => editMember(i))) return;
-  const m = members[i];
+function editMember(id) {
+  if (!requireAdmin(() => editMember(id))) return;
+  const m = members.find(x => x.id === id);
   if (!m) return;
-  editingMemberIndex = i;
+  editingMemberId = id;
   const form = document.getElementById('member-form');
   form.elements.name.value = m.name || '';
   form.elements.role.value = m.role || '';
+  form.elements.email.value = m.email || '';
   document.getElementById('member-modal-title').textContent = 'Editar integrante';
   document.getElementById('member-modal-bg').classList.add('show');
   setTimeout(() => form.elements.name.focus(), 30);
 }
 
 function closeMemberModal() {
-  editingMemberIndex = null;
+  editingMemberId = null;
   document.getElementById('member-modal-bg').classList.remove('show');
 }
 
-document.getElementById('member-form').addEventListener('submit', ev => {
+document.getElementById('member-form').addEventListener('submit', async ev => {
   ev.preventDefault();
+  if (!ensureCloudReady()) return;
   const form = ev.currentTarget;
+  const submitBtn = document.getElementById('member-submit');
   const name = form.elements.name.value.trim();
   if (!name) { toast('Informe o nome do integrante.'); return; }
-  const role = form.elements.role.value.trim() || 'Equipe NUTEC';
-  if (editingMemberIndex !== null) {
-    const old = members[editingMemberIndex].name;
-    members[editingMemberIndex] = { name, role };
-    if (old !== name) {
-      services.forEach(s => { if (s.responsible === old) s.responsible = name; });
-    }
-  } else {
-    members.push({ name, role });
-  }
-  if (persist()) {
-    const wasEditing = editingMemberIndex !== null;
+  const prev = editingMemberId ? members.find(x => x.id === editingMemberId) : null;
+  const entry = {
+    name,
+    role: form.elements.role.value.trim() || 'Equipe NUTEC',
+    email: form.elements.email.value.trim().toLowerCase()
+  };
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Salvando…';
+  try {
+    const wasEditing = Boolean(editingMemberId);
+    await cloudStore.saveMember(editingMemberId, entry, prev?.name || null);
     closeMemberModal();
-    renderAll();
-    toast(wasEditing ? 'Integrante atualizado.' : 'Integrante adicionado.');
+    toast(wasEditing ? 'Integrante atualizado na nuvem.' : 'Integrante salvo na nuvem.');
+  } catch (err) {
+    toast(err.message || 'Erro ao salvar integrante.');
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Salvar integrante';
   }
 });
 
-function removeMember(i) {
-  if (!requireAdmin(() => removeMember(i))) return;
-  const m = members[i];
+function removeMember(id) {
+  if (!requireAdmin(() => removeMember(id))) return;
+  if (!ensureCloudReady()) return;
+  const m = members.find(x => x.id === id);
   if (!m) return;
   if (services.some(s => s.responsible === m.name)) {
     toast('Este integrante possui serviços registrados. Edite o nome ou mantenha no histórico.');
     return;
   }
-  openConfirm('Remover integrante', 'Remover "' + m.name + '" da equipe?', 'Remover', () => {
-    members.splice(i, 1);
-    if (persist()) {
-      renderAll();
+  openConfirm('Remover integrante', 'Remover "' + m.name + '" da equipe?', 'Remover', async () => {
+    try {
+      await cloudStore.deleteMember(id);
       toast('Integrante removido.');
+    } catch (err) {
+      toast(err.message || 'Erro ao remover integrante.');
     }
   });
 }
@@ -849,4 +1060,3 @@ function downloadCSV() {
 applyTheme();
 updateAdminUI();
 </script><script type="module" src="./auth.js"></script></body></html>
-
